@@ -8,17 +8,22 @@ plugins {
     id("com.google.gms.google-services") // Firebase
 }
 
+
+// FIX: Define and load keystore properties (assuming key.properties exists)
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withReader('UTF-8') { reader ->
+        keystoreProperties.load(reader)
+    }
+}
+
+
 android {
     namespace = "com.qdocs.smartschool2026"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
-    // Load keystore properties
-    val keystorePropertiesFile = rootProject.projectDir.parentFile.resolve("android/key.properties")
-    val keystoreProperties = Properties()
-    if (keystorePropertiesFile.exists()) {
-        keystoreProperties.load(FileInputStream(keystorePropertiesFile))
-    }
 
     defaultConfig {
         applicationId = "com.qdocs.smartschool2026"
@@ -28,12 +33,22 @@ android {
         versionName = flutter.versionName
     }
 
-    signingConfigs {
-        create("release") {
-            keyAlias = keystoreProperties["keyAlias"] as String?
-            keyPassword = keystoreProperties["keyPassword"] as String?
-            storeFile = keystoreProperties["storeFile"]?.let { file(it) }
-            storePassword = keystoreProperties["storePassword"] as String?
+     signingConfigs {
+        debug {
+            v1SigningEnabled true
+            v2SigningEnabled true
+        }
+
+        release {
+            if (keystorePropertiesFile.exists()) {
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+                storePassword keystoreProperties['storePassword']
+                storeFile rootProject.file(keystoreProperties['storeFile'])
+            }
+
+            v1SigningEnabled true
+            v2SigningEnabled true
         }
     }
 
