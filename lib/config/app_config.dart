@@ -1,6 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
+import 'fixed_url.dart';
 
 class AppConfig {
 
@@ -79,41 +80,8 @@ class AppConfig {
   
   /// Get the configured base URL
   static Future<String> getBaseUrl() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      String baseUrl = prefs.getString(_baseUrlKey) ?? '';
-      
-      if (baseUrl.isEmpty) {
-        // Fallback: literal check
-        baseUrl = prefs.getString('base_url') ?? '';
-      }
-
-      if (baseUrl.isEmpty) {
-        // Check if skip URL logic is enabled
-        if (skip == 'yes' && skipUrl.isNotEmpty) {
-          baseUrl = skipUrl;
-          await prefs.setString(_baseUrlKey, baseUrl);
-        } else {
-          return '';
-        }
-      }
-      
-      // Normalize the URL
-      String normalizedUrl = baseUrl.trim();
-      while (normalizedUrl.endsWith('/')) {
-        normalizedUrl = normalizedUrl.substring(0, normalizedUrl.length - 1);
-      }
-      if (normalizedUrl.endsWith('/api')) {
-        normalizedUrl = normalizedUrl.substring(0, normalizedUrl.length - 4);
-      }
-      while (normalizedUrl.endsWith('/')) {
-        normalizedUrl = normalizedUrl.substring(0, normalizedUrl.length - 1);
-      }
-      
-      return normalizedUrl;
-    } catch (e) {
-      return '';
-    }
+    // Link is fixed for this app. It cannot be changed by the user or the server.
+    return kFixedBaseUrl;
   }
 
   static Future<String> getAppLogo() async {
@@ -171,58 +139,14 @@ class AppConfig {
   
   /// Set the base URL with normalization
   static Future<bool> setBaseUrl(String url) async {
-    try {
-      String normalizedUrl = url.trim();
-      
-      // Remove trailing slash first
-      while (normalizedUrl.endsWith('/')) {
-        normalizedUrl = normalizedUrl.substring(0, normalizedUrl.length - 1);
-      }
-      
-      // Remove /api or /api/ suffix if present
-      if (normalizedUrl.endsWith('/api')) {
-        normalizedUrl = normalizedUrl.substring(0, normalizedUrl.length - 4);
-      }
-      
-      // Remove trailing slash again if it was behind /api
-      while (normalizedUrl.endsWith('/')) {
-        normalizedUrl = normalizedUrl.substring(0, normalizedUrl.length - 1);
-      }
-      
-      if (normalizedUrl.isEmpty) {
-        
-        return false;
-      }
-
-      final prefs = await SharedPreferences.getInstance();
-      final result = await prefs.setString(_baseUrlKey, normalizedUrl);
-      if (result) {
-        
-      } else {
-        
-      }
-      return result;
-    } catch (e) {
-      
-      return false;
-    }
+    // Fixed link: changing it is not allowed.
+    return true;
   }
   
   /// Clear the base URL
   static Future<bool> clearBaseUrl() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final result = await prefs.remove(_baseUrlKey);
-      if (result) {
-        
-      } else {
-        
-      }
-      return result;
-    } catch (e) {
-      
-      return false;
-    }
+    // Fixed link: it can not be cleared.
+    return true;
   }
   
   /// Get API URL

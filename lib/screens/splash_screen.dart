@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'login_page.dart';
 import 'dashboard_page.dart';
-import 'url_page.dart';
 import '../services/auth_service.dart';
 import '../config/app_config.dart';
 import '../providers/app_config_provider.dart';
@@ -64,12 +63,7 @@ class _SplashScreenState extends State<SplashScreen>
 
       if (!mounted) return;
 
-      if (baseUrl.isEmpty) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (_) => const UrlPage()),
-        );
-      } else if (isLoggedIn) {
+      if (isLoggedIn) {
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (_) => const DashboardPage()),
@@ -85,7 +79,7 @@ class _SplashScreenState extends State<SplashScreen>
       if (!mounted) return;
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => const UrlPage()),
+        MaterialPageRoute(builder: (_) => const LoginPageUI()),
       );
     }
   }

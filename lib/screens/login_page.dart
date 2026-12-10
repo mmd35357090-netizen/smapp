@@ -782,7 +782,6 @@ class _LoginPageUIState extends State<LoginPageUI> {
                 _buildAdminIcon(),
                 const SizedBox(width: 12),
               ],
-              _buildUrlIcon(),
             ],
           ),
         ],
