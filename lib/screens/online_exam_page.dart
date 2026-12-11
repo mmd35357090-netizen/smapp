@@ -8,6 +8,7 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:schoolapp/screens/exam_taking_page.dart';
 import '../widgets/translated_text.dart';
 import '../widgets/enterprise_ui_components.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class OnlineExamPage extends StatefulWidget {
   const OnlineExamPage({super.key});
@@ -102,7 +103,9 @@ class _OnlineExamPageState extends State<OnlineExamPage> {
       final m = exam.rawExam;
       
       DateTime? endDate;
-      try { endDate = DateTime.parse(m.examTo); } catch (_) {}
+      try { endDate = DateTime.parse(m.examTo); } catch (e) {
+        if (kDebugMode) debugPrint('online_exam_page.dart: error: $e');
+      }
       final isPast = endDate != null && now.isAfter(endDate);
 
       // Rule: Partition based on attempt status and date
@@ -377,7 +380,9 @@ class _OnlineExamPageState extends State<OnlineExamPage> {
                         final m = exam.rawExam;
                         
                         DateTime? startDate;
-                        try { startDate = DateTime.parse(m.examFrom); } catch (_) {}
+                        try { startDate = DateTime.parse(m.examFrom); } catch (e) {
+                          if (kDebugMode) debugPrint('online_exam_page.dart: error: $e');
+                        }
                         
                         final isFuture = startDate != null && now.isBefore(startDate);
                         final canStart = m.canStartExam(now);

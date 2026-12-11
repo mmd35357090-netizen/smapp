@@ -12,7 +12,7 @@ class UrlAutoConfig {
       } else {
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('url_auto_config.dart: error: $e');
     }
   }
   

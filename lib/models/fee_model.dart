@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import '../screens/fees/fee_logic.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class Fee {
   final String id;
@@ -275,7 +276,7 @@ class Fee {
         return [Map<String, dynamic>.from(detail)];
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('fee_model.dart: error: $e');
     }
     return [];
   }
@@ -325,7 +326,9 @@ class ProcessingFee {
         } else if (json['amount_detail'] is Map) {
           amountDetail = Map<String, dynamic>.from(json['amount_detail']);
         }
-      } catch (_) {}
+      } catch (e) {
+        if (kDebugMode) debugPrint('fee_model.dart: error: $e');
+      }
     }
 
     final amount = FeeLogic.parseDouble(amountDetail['amount'] ?? json['amount'] ?? '0');

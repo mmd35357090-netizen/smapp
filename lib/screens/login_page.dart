@@ -15,6 +15,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_config_provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class LoginPageUI extends StatefulWidget {
   const LoginPageUI({super.key});
@@ -42,6 +43,13 @@ class _LoginPageUIState extends State<LoginPageUI> {
   }
   
   @override
+  void dispose() {
+    usernameController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     // Reload school info when page becomes visible (e.g., after URL configuration)
@@ -55,7 +63,7 @@ class _LoginPageUIState extends State<LoginPageUI> {
          // Logic to clear tokens if needed
       }
     } catch (e) {
-      // ignore
+      if (kDebugMode) debugPrint('login_page.dart: error: $e');
     }
   }
 
@@ -94,13 +102,13 @@ class _LoginPageUIState extends State<LoginPageUI> {
         });
       }
     } catch (e) {
-      // On error, DO NOT clear the logo. Keep whatever was last known.
+      if (kDebugMode) debugPrint('login_page.dart: error: $e');
     }
   }
 
   Future<void> loginUser() async {
     if (usernameController.text.trim().isEmpty ||
-        passwordController.text.trim().isEmpty) {
+        passwordController.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Please enter both username and password'),
@@ -178,7 +186,7 @@ class _LoginPageUIState extends State<LoginPageUI> {
             },
             body: jsonEncode({
               'username': usernameController.text.trim(),
-              'password': passwordController.text.trim(),
+              'password': passwordController.text,
               'deviceToken': await AppConfig.getDeviceToken(),
             }),
           ).timeout(AppConfig.requestTimeout);
@@ -290,7 +298,7 @@ class _LoginPageUIState extends State<LoginPageUI> {
                     try {
                       Provider.of<AppConfigProvider>(context, listen: false).loadAppConfig();
                     } catch (e) {
-                      // ignore
+                      if (kDebugMode) debugPrint('login_page.dart: error: $e');
                     }
 
                     ScaffoldMessenger.of(context).showSnackBar(

@@ -27,7 +27,7 @@ class ProfileApi {
           'student_id': studentId,
           'user_type': 'student',
         }),
-      );
+      ).timeout(const Duration(seconds: 30));
 
       
       
@@ -75,7 +75,7 @@ class ProfileApi {
             Uri.parse(url),
             headers: headers,
             body: jsonEncode(profileData),
-          );
+          ).timeout(const Duration(seconds: 30));
 
           
           lastResponse = response;
@@ -85,7 +85,7 @@ class ProfileApi {
             return jsonDecode(response.body);
           }
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('profile_api.dart: error: $e');
         }
       }
 
@@ -116,7 +116,7 @@ class ProfileApi {
           'new_password': newPassword,
           'confirm_password': confirmPassword,
         }),
-      );
+      ).timeout(const Duration(seconds: 30));
 
       
       
@@ -158,7 +158,7 @@ class ProfileApi {
         url,
         headers: headers,
         body: jsonEncode(body),
-      );
+      ).timeout(const Duration(seconds: 30));
 
       
       
@@ -195,7 +195,7 @@ class ProfileApi {
           'new_password': newPassword,
           'confirm_password': confirmPassword,
         }),
-      );
+      ).timeout(const Duration(seconds: 30));
 
       
       

@@ -61,9 +61,9 @@ class NotificationConfig {
         
       }
     } on FlutterError catch (error) {
-      
+      if (kDebugMode) debugPrint('notification_config.dart: error: $error');
     } catch (error) {
-      
+      if (kDebugMode) debugPrint('notification_config.dart: error: $error');
     }
     return null;
   }

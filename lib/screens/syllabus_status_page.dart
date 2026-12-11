@@ -83,8 +83,7 @@ class _SyllabusStatusPageState extends State<SyllabusStatusPage> {
           
         }
       } catch (apiError) {
-        
-        
+        if (kDebugMode) debugPrint('syllabus_status_page.dart: error: $apiError');
       }
 
       // No data from API - show empty state

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 class OnlineExam {
   final String id;
   final String sessionId;
@@ -203,7 +204,9 @@ class OnlineExam {
       try {
         final startDate = DateTime.parse(examFrom);
         if (now.isBefore(startDate)) return 'Upcoming';
-      } catch (_) {}
+      } catch (e) {
+        if (kDebugMode) debugPrint('online_exam.dart: error: $e');
+      }
       return 'Closed';
     }
   }

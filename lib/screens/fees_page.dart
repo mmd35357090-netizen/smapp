@@ -12,6 +12,7 @@ import 'fees/widgets/offline_payment_card.dart';
 import 'fees/widgets/multi_fee_payment_dialog.dart';
 import '../models/fee_model.dart';
 import '../widgets/translated_text.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class FeesPage extends StatefulWidget {
   const FeesPage({super.key});
@@ -50,6 +51,7 @@ class _FeesPageState extends State<FeesPage> {
         return symbol;
       }
     } catch (e) {
+      if (kDebugMode) debugPrint('fees_page.dart: error: $e');
     }
     
     return null;

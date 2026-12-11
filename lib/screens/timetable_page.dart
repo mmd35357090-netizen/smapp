@@ -8,6 +8,7 @@ import '../models/lesson_plan.dart';
 import '../providers/app_config_provider.dart';
 import '../widgets/translated_text.dart';
 import '../widgets/enterprise_ui_components.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class TimetablePage extends StatefulWidget {
   const TimetablePage({super.key});
@@ -273,7 +274,9 @@ class _TimetablePageState extends State<TimetablePage> {
     LessonPlan? lesson;
     try {
       lesson = LessonPlan.fromJson(item);
-    } catch (_) {}
+    } catch (e) {
+      if (kDebugMode) debugPrint('timetable_page.dart: error: $e');
+    }
 
     String subjectName = _extractSubjectName(item);
     String subjectCode = _extractSubjectCode(item);

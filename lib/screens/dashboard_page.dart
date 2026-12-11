@@ -43,6 +43,7 @@ import 'login_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../services/api_service.dart';
 import '../config/app_config.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -70,6 +71,11 @@ class _DashboardPageState extends State<DashboardPage> {
     
     // Load unread notifications in the background (non-blocking)
     _loadUnreadNotifications();
+
+    // Check addon licences quietly in the background (cached on the phone)
+    AppConfig.getBaseUrl().then((url) {
+      if (url.isNotEmpty) ApiService.prefetchAddonVerification(url);
+    });
   }
 
 
@@ -92,6 +98,7 @@ class _DashboardPageState extends State<DashboardPage> {
             loadedStudent = Student.fromJson(loginData['record']);
           }
         } catch (e) {
+          if (kDebugMode) debugPrint('dashboard_page.dart: error: $e');
         }
       }
 
@@ -227,6 +234,7 @@ class _DashboardPageState extends State<DashboardPage> {
             loginData['record'] = studentData;
             await prefs.setString('login_data', jsonEncode(loginData));
           } catch (e) {
+            if (kDebugMode) debugPrint('dashboard_page.dart: error: $e');
           }
         }
 
@@ -238,6 +246,7 @@ class _DashboardPageState extends State<DashboardPage> {
         }
       }
     } catch (e) {
+      if (kDebugMode) debugPrint('dashboard_page.dart: error: $e');
     }
   }
 
@@ -286,6 +295,7 @@ class _DashboardPageState extends State<DashboardPage> {
         });
       }
     } catch (e) {
+      if (kDebugMode) debugPrint('dashboard_page.dart: error: $e');
     }
   }
 

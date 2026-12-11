@@ -84,7 +84,7 @@ class CommunicationApi {
       
 
       final url = Uri.parse(endpoint);
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       
       
@@ -211,7 +211,7 @@ class CommunicationApi {
       
       
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       
       
@@ -259,7 +259,7 @@ class CommunicationApi {
       
       
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       
       
@@ -350,7 +350,7 @@ class CommunicationApi {
           
         }
       } catch (e) {
-        
+        if (kDebugMode) debugPrint('communication_api.dart: error: $e');
       }
 
       request.fields['from_date'] = fromDate;
@@ -400,7 +400,7 @@ class CommunicationApi {
       
       
 
-      final streamedResponse = await request.send();
+      final streamedResponse = await request.send().timeout(const Duration(seconds: 120));
       final response = await http.Response.fromStream(streamedResponse);
       final responseBody = response.body;
 
@@ -436,7 +436,9 @@ class CommunicationApi {
               if (detail.isNotEmpty) errorMsg = detail;
             }
           }
-        } catch (_) {}
+        } catch (e) {
+          if (kDebugMode) debugPrint('communication_api.dart: error: $e');
+        }
         
         
         
@@ -476,7 +478,7 @@ class CommunicationApi {
       
       
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       
       
@@ -565,7 +567,7 @@ class CommunicationApi {
           
         }
       } catch (e) {
-        
+        if (kDebugMode) debugPrint('communication_api.dart: error: $e');
       }
 
       request.fields['from_date'] = fromDate;
@@ -618,7 +620,7 @@ class CommunicationApi {
       
       
 
-      final streamedResponse = await request.send();
+      final streamedResponse = await request.send().timeout(const Duration(seconds: 120));
       final responseBody = await streamedResponse.stream.bytesToString();
 
       
@@ -642,7 +644,9 @@ class CommunicationApi {
           if (errorData['message'] != null) errorMsg = errorData['message'];
           else if (errorData['msg'] != null) errorMsg = errorData['msg'];
            else if (errorData['error'] != null) errorMsg = errorData['error'];
-        } catch (_) {}
+        } catch (e) {
+          if (kDebugMode) debugPrint('communication_api.dart: error: $e');
+        }
 
         
         return {
@@ -708,7 +712,7 @@ class CommunicationApi {
             
             final url = Uri.parse(endpoint);
 
-            final response = await http.post(url, headers: headers, body: body);
+            final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
             
             
@@ -742,7 +746,7 @@ class CommunicationApi {
                   }
                 }
               } catch (e) {
-                
+                if (kDebugMode) debugPrint('communication_api.dart: error: $e');
               }
               
               // Fallback to ResponseValidator
@@ -770,7 +774,7 @@ class CommunicationApi {
               return data;
             }
           } catch (e) {
-            
+            if (kDebugMode) debugPrint('communication_api.dart: error: $e');
           }
         }
       }
@@ -821,7 +825,7 @@ class CommunicationApi {
       try {
         studentSessionId = await AuthService.getStudentSessionId();
       } catch (e) {
-        
+        if (kDebugMode) debugPrint('communication_api.dart: error: $e');
       }
 
       // Try multiple potential endpoints
@@ -878,14 +882,14 @@ class CommunicationApi {
               // We'll try 'file' for now as it's what we used in uploadDocument.
               
             } catch (e) {
-              
+              if (kDebugMode) debugPrint('communication_api.dart: error: $e');
             }
           }
 
           
           
 
-          final streamedResponse = await request.send();
+          final streamedResponse = await request.send().timeout(const Duration(seconds: 120));
           final response = await http.Response.fromStream(streamedResponse);
 
           
@@ -905,7 +909,7 @@ class CommunicationApi {
           }
           // If 404, continue to next endpoint
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('communication_api.dart: error: $e');
         }
       }
 

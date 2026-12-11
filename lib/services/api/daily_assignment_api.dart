@@ -45,7 +45,7 @@ class DailyAssignmentApi {
       
       
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       
       
@@ -103,7 +103,7 @@ class DailyAssignmentApi {
       
       
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       
       
@@ -154,7 +154,7 @@ class DailyAssignmentApi {
       if (baseUrl.isEmpty) {
         
         if (kReleaseMode) {
-          print('❌ No base URL configured for daily assignment');
+          if (kDebugMode) debugPrint('❌ No base URL configured for daily assignment');
         }
         return {
           'status': '0',
@@ -273,7 +273,7 @@ class DailyAssignmentApi {
         }
       }
 
-      final streamed = await request.send();
+      final streamed = await request.send().timeout(const Duration(seconds: 120));
       final response = await http.Response.fromStream(streamed);
 
       
@@ -461,7 +461,7 @@ class DailyAssignmentApi {
             'msg': msg?.toString() ?? 'Failed to delete assignment',
           };
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('daily_assignment_api.dart: error: $e');
         }
       } else {
         

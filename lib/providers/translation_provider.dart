@@ -36,7 +36,7 @@ class TranslationProvider extends ChangeNotifier {
         
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('translation_provider.dart: error: $e');
     }
   }
 
@@ -92,7 +92,7 @@ class TranslationProvider extends ChangeNotifier {
         
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('translation_provider.dart: error: $e');
     }
   }
 
@@ -116,7 +116,7 @@ class TranslationProvider extends ChangeNotifier {
       
       notifyListeners();
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('translation_provider.dart: error: $e');
     }
   }
 
@@ -131,7 +131,7 @@ class TranslationProvider extends ChangeNotifier {
       
       notifyListeners();
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('translation_provider.dart: error: $e');
     }
   }
 

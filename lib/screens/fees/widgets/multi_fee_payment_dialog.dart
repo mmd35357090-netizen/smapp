@@ -11,6 +11,7 @@ import 'package:http/http.dart' as http;
 import '../fee_logic.dart';
 import '../../payment_webview_page.dart';
 import '../../../models/fee_model.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class MultiFeePaymentDialog extends StatefulWidget {
   final List<Map<String, dynamic>> feesToPay;
@@ -453,7 +454,7 @@ class _MultiFeePaymentDialogState extends State<MultiFeePaymentDialog> {
                   }
                }
              } catch (e) {
-
+               if (kDebugMode) debugPrint('multi_fee_payment_dialog.dart: error: $e');
              }
            }));
         }
@@ -501,7 +502,7 @@ class _MultiFeePaymentDialogState extends State<MultiFeePaymentDialog> {
       }
 
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('multi_fee_payment_dialog.dart: error: $e');
     } finally {
       if (mounted) {
         setState(() {
@@ -619,11 +620,11 @@ class _MultiFeePaymentDialogState extends State<MultiFeePaymentDialog> {
                   
                   // Consume redirect manually to handle cookie/auth loss?
                   // Or just use http.get and hope. logging body now.
-                  final httpRes = await http.get(Uri.parse(finalizeUrl), headers: headers);
+                  final httpRes = await http.get(Uri.parse(finalizeUrl), headers: headers).timeout(const Duration(seconds: 30));
                   
                   
               } catch (e) {
-                  
+                if (kDebugMode) debugPrint('multi_fee_payment_dialog.dart: error: $e');
               }
           }
 

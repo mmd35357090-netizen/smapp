@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../services/api_service.dart';
 import '../services/auth_service.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class VisitorsPage extends StatefulWidget {
   const VisitorsPage({super.key});
@@ -57,19 +58,23 @@ class _VisitorsPageState extends State<VisitorsPage> {
       DateTime? date;
       try {
         date = DateTime.parse(dateStr);
-      } catch (_) {}
+      } catch (e) {
+        if (kDebugMode) debugPrint('visitors_page.dart: error: $e');
+      }
       
       if (date == null) {
         try {
           date = DateFormat('MM/dd/yyyy').parse(dateStr);
-        } catch (_) {}
+        } catch (e) {
+          if (kDebugMode) debugPrint('visitors_page.dart: error: $e');
+        }
       }
       
       if (date != null) {
         return DateFormat('MM/dd/yyyy').format(date);
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('visitors_page.dart: error: $e');
     }
     return dateStr;
   }

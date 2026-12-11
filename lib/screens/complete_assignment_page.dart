@@ -17,6 +17,12 @@ class _CompleteAssignmentPageState extends State<CompleteAssignmentPage> {
   bool isSubmitting = false;
 
   @override
+  void dispose() {
+    messageController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.grey[100],

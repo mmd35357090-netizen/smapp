@@ -13,6 +13,7 @@ import 'providers/translation_provider.dart';
 import 'screens/notification_page.dart';
 import 'screens/notification_debug_page.dart';
 import 'screens/notice_board_page.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 
 // Global navigator key for NotificationService
@@ -25,7 +26,7 @@ Future<void> main() async {
   try {
     await Firebase.initializeApp();
   } catch (e) {
-    
+    if (kDebugMode) debugPrint('main.dart: error: $e');
   }
 
   // 2. Run the main app immediately to avoid white screen

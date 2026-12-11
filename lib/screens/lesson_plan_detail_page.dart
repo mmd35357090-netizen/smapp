@@ -15,6 +15,7 @@ import '../widgets/translated_text.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_config_provider.dart';
 import '../widgets/enterprise_ui_components.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class LessonPlanDetailPage extends StatefulWidget {
   final LessonPlan lessonPlan;
@@ -62,7 +63,7 @@ class _LessonPlanDetailPageState extends State<LessonPlanDetailPage> {
         });
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('lesson_plan_detail_page.dart: error: $e');
     }
   }
   Future<void> _loadSyllabusDetails() async {
@@ -1033,7 +1034,7 @@ class _LessonPlanDetailPageState extends State<LessonPlanDetailPage> {
         });
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('lesson_plan_detail_page.dart: error: $e');
     }
   }
 
@@ -1047,7 +1048,7 @@ class _LessonPlanDetailPageState extends State<LessonPlanDetailPage> {
       try {
         studentId = await AuthService.getStudentId();
       } catch (e) {
-        
+        if (kDebugMode) debugPrint('lesson_plan_detail_page.dart: error: $e');
       }
 
       final newComment = {
@@ -1678,7 +1679,8 @@ class _LessonPlanDetailPageState extends State<LessonPlanDetailPage> {
                                                     errorBuilder: (context, error, stackTrace) {
                                                       
                                                       return Image.asset(
-                                                        defaultAsset,
+ defaultAsset,
+ errorBuilder: (context, error, stackTrace) => const Icon(Icons.account_circle, size: 32, color: Colors.grey),
                                                         width: 32,
                                                         height: 32,
                                                         fit: BoxFit.cover,
@@ -1701,7 +1703,8 @@ class _LessonPlanDetailPageState extends State<LessonPlanDetailPage> {
                                               } else {
                                                 avatarContent = ClipOval(
                                                   child: Image.asset(
-                                                    defaultAsset,
+ defaultAsset,
+ errorBuilder: (context, error, stackTrace) => const Icon(Icons.account_circle, size: 32, color: Colors.grey),
                                                     width: 32,
                                                     height: 32,
                                                     fit: BoxFit.cover,

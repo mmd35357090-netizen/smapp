@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import '../services/api/pending_tasks_api.dart';
 import '../services/auth_service.dart';
 import '../widgets/translated_text.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class CalendarTodoPage extends StatefulWidget {
   const CalendarTodoPage({super.key});
@@ -437,9 +438,9 @@ class _CalendarTodoPageState extends State<CalendarTodoPage> {
       // Use userId if available, otherwise fall back to studentId
       final userIdForApi = (userId.isNotEmpty) ? userId : studentId;
       
-      print('📝 User ID from AuthService.getUserId(): $userId');
-      print('📝 Student ID from AuthService.getStudentId(): $studentId');
-      print('📝 Using for API: $userIdForApi');
+      if (kDebugMode) debugPrint('📝 User ID from AuthService.getUserId(): $userId');
+      if (kDebugMode) debugPrint('📝 Student ID from AuthService.getStudentId(): $studentId');
+      if (kDebugMode) debugPrint('📝 Using for API: $userIdForApi');
       
       if (userIdForApi.isEmpty) {
         if (!mounted) return;

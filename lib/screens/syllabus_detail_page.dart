@@ -7,6 +7,7 @@ import '../widgets/translated_text.dart';
 import '../widgets/enterprise_ui_components.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_config_provider.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class SyllabusDetailPage extends StatefulWidget {
   final String subjectSyllabusId;
@@ -128,8 +129,7 @@ class _SyllabusDetailPageState extends State<SyllabusDetailPage> {
         });
       }
     } catch (e) {
-      // Comments loading error is not critical, so we don't show error
-      
+      if (kDebugMode) debugPrint('syllabus_detail_page.dart: error: $e');
     }
   }
 
@@ -179,7 +179,7 @@ class _SyllabusDetailPageState extends State<SyllabusDetailPage> {
         }
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('syllabus_detail_page.dart: error: $e');
     }
   }
 

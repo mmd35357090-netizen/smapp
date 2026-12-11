@@ -55,7 +55,7 @@ class DocumentApi {
           
           final url = Uri.parse(endpoint);
 
-          final response = await http.post(url, headers: headers, body: body);
+          final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
           
           
@@ -116,8 +116,7 @@ class DocumentApi {
                 };
               }
             } catch (e) {
-              
-              
+              if (kDebugMode) debugPrint('document_api.dart: error: $e');
             }
             
             // Fallback to ResponseValidator
@@ -145,7 +144,7 @@ class DocumentApi {
             return data;
           }
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('document_api.dart: error: $e');
         }
       }
 
@@ -388,7 +387,7 @@ class DocumentApi {
       
       
 
-      final response = await request.send();
+      final response = await request.send().timeout(const Duration(seconds: 120));
       final responseBody = await response.stream.bytesToString();
 
       

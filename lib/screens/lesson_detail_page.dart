@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../services/api/lesson_api.dart';
 import '../services/auth_service.dart';
 import 'syllabus_detail_page.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class LessonDetailPage extends StatefulWidget {
   final String subjectName;
@@ -68,7 +69,7 @@ class _LessonDetailPageState extends State<LessonDetailPage> {
           
         }
       } catch (e) {
-        
+        if (kDebugMode) debugPrint('lesson_detail_page.dart: error: $e');
       }
       
       

@@ -24,6 +24,7 @@ import 'exam_taking_page.dart';
 import 'online_course/course_assessment_detail_page.dart';
 import 'online_course/online_course_assignment_page.dart';
 import '../services/api/course_api.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 
 class CourseDetailPage extends StatefulWidget {
@@ -107,8 +108,8 @@ class _CourseDetailPageState extends State<CourseDetailPage> {
           final day = p0 > 12 ? p0 : p1;
           final month = p0 > 12 ? p1 : p0;
           parsed = DateTime(year, month, day);
-        } catch (_) {
-          // Ignore and fall through
+        } catch (e) {
+          if (kDebugMode) debugPrint('course_detail_page.dart: error: $e');
         }
       }
     }
@@ -199,7 +200,7 @@ class _CourseDetailPageState extends State<CourseDetailPage> {
         }
         
       } catch (e) {
-        
+        if (kDebugMode) debugPrint('course_detail_page.dart: error: $e');
       }
 
       // Ensure our critical fields are still present after merge.
@@ -305,7 +306,7 @@ class _CourseDetailPageState extends State<CourseDetailPage> {
             
           }
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('course_detail_page.dart: error: $e');
         }
       } catch (e) {
         
@@ -550,7 +551,9 @@ class _CourseDetailPageState extends State<CourseDetailPage> {
          // Maybe just minutes or seconds? Assume minutes if single number
          return (int.tryParse(duration) ?? 0) * 60;
        }
-     } catch (_) {}
+     } catch (e) {
+       if (kDebugMode) debugPrint('course_detail_page.dart: error: $e');
+     }
      return 0;
   }
 
@@ -660,7 +663,7 @@ class _CourseDetailPageState extends State<CourseDetailPage> {
             ),
           );
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('course_detail_page.dart: error: $e');
         }
         break;
         
@@ -718,7 +721,7 @@ class _CourseDetailPageState extends State<CourseDetailPage> {
           
         }
       } catch (e) {
-        
+        if (kDebugMode) debugPrint('course_detail_page.dart: error: $e');
       }
     }
 
@@ -838,7 +841,9 @@ class _CourseDetailPageState extends State<CourseDetailPage> {
             // Let's rely on data:
             // If API has 'price' and 'discount', usually price is the selling price? No, usually price is base.
             // Let's assume price is the main price to pay.
-        } catch (_) {}
+        } catch (e) {
+          if (kDebugMode) debugPrint('course_detail_page.dart: error: $e');
+        }
     }
     
     // Rating logic
@@ -2273,7 +2278,7 @@ class _CourseDetailPageState extends State<CourseDetailPage> {
              }
          }
       } catch (e) {
-         
+        if (kDebugMode) debugPrint('course_detail_page.dart: error: $e');
       }
 
       
@@ -2371,7 +2376,7 @@ class _CourseDetailPageState extends State<CourseDetailPage> {
                       final res = await CourseApi.deleteCertificateFile(serverFileName!);
                       
                     } catch (e) {
-                      
+                      if (kDebugMode) debugPrint('course_detail_page.dart: error: $e');
                     }
                  });
               }
@@ -2449,7 +2454,7 @@ class _CourseDetailPageState extends State<CourseDetailPage> {
                       final res = await CourseApi.deleteCertificateFile(serverFileName!);
                       
                     } catch (e) {
-                      
+                      if (kDebugMode) debugPrint('course_detail_page.dart: error: $e');
                     }
                  });
               }
@@ -2535,9 +2540,9 @@ class _CourseDetailPageState extends State<CourseDetailPage> {
 
           http.Response response;
           if (isPost) {
-            response = await http.post(Uri.parse(url), headers: headers);
+            response = await http.post(Uri.parse(url), headers: headers).timeout(const Duration(seconds: 30));
           } else {
-            response = await http.get(Uri.parse(url), headers: headers);
+            response = await http.get(Uri.parse(url), headers: headers).timeout(const Duration(seconds: 30));
           }
 
           if (response.statusCode == 200) {
@@ -2578,7 +2583,9 @@ class _CourseDetailPageState extends State<CourseDetailPage> {
                    }
                    return false;
                 }
-              } catch (_) {}
+              } catch (e) {
+                if (kDebugMode) debugPrint('course_detail_page.dart: error: $e');
+              }
             }
           } else {
             
@@ -2604,7 +2611,7 @@ class _CourseDetailPageState extends State<CourseDetailPage> {
              
            }
          } catch (e) {
-           
+           if (kDebugMode) debugPrint('course_detail_page.dart: error: $e');
          }
       });
 

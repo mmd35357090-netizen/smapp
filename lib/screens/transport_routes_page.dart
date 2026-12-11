@@ -6,6 +6,7 @@ import '../widgets/translated_text.dart';
 import '../widgets/enterprise_ui_components.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_config_provider.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class TransportRoutesPage extends StatefulWidget {
   const TransportRoutesPage({super.key});
@@ -347,7 +348,7 @@ class _TransportRoutesPageState extends State<TransportRoutesPage> {
         return '${hour12.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')} $period';
       }
     } catch (e) {
-      // If parsing fails, return original
+      if (kDebugMode) debugPrint('transport_routes_page.dart: error: $e');
     }
     return timeStr;
   }

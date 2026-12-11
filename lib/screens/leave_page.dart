@@ -9,6 +9,7 @@ import '../utils/url_manager.dart';
 import '../widgets/translated_text.dart';
 import 'pdf_viewer_page.dart';
 import 'document_viewer_page.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class LeavePage extends StatefulWidget {
   final Map<String, dynamic>? leaveData;
@@ -233,7 +234,7 @@ class _LeavePageState extends State<LeavePage> {
         }
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('leave_page.dart: error: $e');
     } finally {
       if (mounted) {
         setState(() {
@@ -441,7 +442,7 @@ class _LeavePageState extends State<LeavePage> {
         return dateStr;
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('leave_page.dart: error: $e');
     }
     return dateStr;
   }
@@ -474,7 +475,7 @@ class _LeavePageState extends State<LeavePage> {
         return _formatDate(parsed);
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('leave_page.dart: error: $e');
     }
     
     return dateStr; // Fallback

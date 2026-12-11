@@ -38,7 +38,7 @@ class FeesApi {
         'student_id': studentId,
       });
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200 && !ResponseValidator.isHtmlResponse(response.body)) {
         final jsonData = jsonDecode(response.body);
@@ -76,7 +76,7 @@ class FeesApi {
         'student_id': studentId,
       });
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200 && !ResponseValidator.isHtmlResponse(response.body)) {
         final jsonData = jsonDecode(response.body);
@@ -140,7 +140,7 @@ class FeesApi {
         bodyMap['fee_discount_group'] = feeDiscountGroup;
       }
       
-      final response = await http.post(url, headers: headers, body: jsonEncode(bodyMap));
+      final response = await http.post(url, headers: headers, body: jsonEncode(bodyMap)).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200 && !ResponseValidator.isHtmlResponse(response.body)) {
         final jsonData = jsonDecode(response.body);
@@ -507,7 +507,7 @@ class FeesApi {
                 
               }
             } catch (e, stackTrace) {
-              
+              if (kDebugMode) debugPrint('fees_api.dart: error: $e');
             }
 
             final data = ResponseValidator.validateAndParseJson(
@@ -517,7 +517,7 @@ class FeesApi {
             return data;
           }
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('fees_api.dart: error: $e');
         }
       }
 
@@ -586,7 +586,9 @@ class FeesApi {
       if (finalSessionId.isEmpty || finalSessionId == 'null') {
         try {
           finalSessionId = await AuthService.getStudentSessionId();
-        } catch (_) {}
+        } catch (e) {
+          if (kDebugMode) debugPrint('fees_api.dart: error: $e');
+        }
       }
 
       final baseUrl = await UrlManager.getBaseUrl();
@@ -734,12 +736,12 @@ class FeesApi {
             
           }
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('fees_api.dart: error: $e');
         }
       }
 
       
-      final streamedResponse = await request.send();
+      final streamedResponse = await request.send().timeout(const Duration(seconds: 120));
       final response = await http.Response.fromStream(streamedResponse);
 
       
@@ -852,7 +854,9 @@ class FeesApi {
             usedUrl = endpoint;
             break;
           }
-        } catch (_) {}
+        } catch (e) {
+          if (kDebugMode) debugPrint('fees_api.dart: error: $e');
+        }
       }
 
       if (response == null) {
@@ -1048,7 +1052,9 @@ class FeesApi {
             usedUrl = endpoint;
             break;
           }
-        } catch (_) {}
+        } catch (e) {
+          if (kDebugMode) debugPrint('fees_api.dart: error: $e');
+        }
       }
 
       if (response == null) {
@@ -1216,7 +1222,9 @@ class FeesApi {
               usedUrl = endpoint;
               break;
           }
-        } catch (_) {}
+        } catch (e) {
+          if (kDebugMode) debugPrint('fees_api.dart: error: $e');
+        }
       }
 
       if (response == null) {
@@ -1352,7 +1360,9 @@ class FeesApi {
             if (res.statusCode == 200 && !ResponseValidator.isHtmlResponse(res.body)) {
               return res;
             }
-          } catch (_) {}
+          } catch (e) {
+            if (kDebugMode) debugPrint('fees_api.dart: error: $e');
+          }
           return null;
         }());
       }

@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../config/app_config.dart';
 import 'api/notification_api.dart';
 import 'api/notification_api.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 // import 'auth_service.dart'; // Removed to avoid circular dependency
 
 /// This handler must be a top-level function.
@@ -88,7 +89,7 @@ class NotificationService {
         await _registerToken(token, force: force);
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('notification_service.dart: error: $e');
     }
   }
 

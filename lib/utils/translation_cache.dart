@@ -40,7 +40,7 @@ class TranslationCache {
         }
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('translation_cache.dart: error: $e');
     }
     
     return null;
@@ -66,7 +66,7 @@ class TranslationCache {
       };
       await prefs.setString(key, jsonEncode(data));
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('translation_cache.dart: error: $e');
     }
   }
 
@@ -81,7 +81,7 @@ class TranslationCache {
         await prefs.remove(key);
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('translation_cache.dart: error: $e');
     }
   }
 
@@ -100,7 +100,7 @@ class TranslationCache {
         await prefs.remove(key);
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('translation_cache.dart: error: $e');
     }
   }
 

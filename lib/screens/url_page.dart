@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../config/app_config.dart';
 import '../utils/session_manager.dart';
 import 'login_page.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class UrlPage extends StatefulWidget {
   const UrlPage({super.key});
@@ -40,8 +41,8 @@ class _UrlPageState extends State<UrlPage> {
       // We still allow the user to continue to Login.
       try {
         await SessionManager.initializeSession(schoolUrl);
-      } catch (_) {
-        // Continue to LoginPage even if session initialization fails.
+      } catch (e) {
+        if (kDebugMode) debugPrint('url_page.dart: error: $e');
       }
 
       if (!mounted) return;

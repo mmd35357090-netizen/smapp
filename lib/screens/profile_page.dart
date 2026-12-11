@@ -14,6 +14,7 @@ import 'package:provider/provider.dart';
 import '../widgets/translated_text.dart';
 import 'edit_profile_page.dart';
 import '../widgets/enterprise_ui_components.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -106,7 +107,7 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
         });
       }
     } catch (e) {
-
+      if (kDebugMode) debugPrint('profile_page.dart: error: $e');
     }
   }
 
@@ -844,12 +845,12 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
       if (student?.image != null && student!.image!.isNotEmpty) {
         try {
           final imageUrl = await ApiService.getImageUrl(student!.image!);
-          final response = await http.get(Uri.parse(imageUrl));
+          final response = await http.get(Uri.parse(imageUrl)).timeout(const Duration(seconds: 30));
           if (response.statusCode == 200) {
             studentImage = pw.MemoryImage(response.bodyBytes);
           }
         } catch (e) {
-          // Fallback to no image if fetch fails
+          if (kDebugMode) debugPrint('profile_page.dart: error: $e');
         }
       }
 
@@ -1074,7 +1075,7 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
         return pw.MemoryImage(pngBytes);
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('profile_page.dart: error: $e');
     }
     return null;
   }
@@ -1117,7 +1118,7 @@ class _ProfilePageState extends State<ProfilePage> with SingleTickerProviderStat
         return pw.MemoryImage(pngBytes);
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('profile_page.dart: error: $e');
     }
     return null;
   }

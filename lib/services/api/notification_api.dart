@@ -39,7 +39,7 @@ class NotificationApi {
         
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('notification_api.dart: error: $e');
     }
   }
 }

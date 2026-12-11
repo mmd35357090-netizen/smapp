@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 class Timeline {
   final String id;
   final String studentId;
@@ -75,8 +76,8 @@ class Timeline {
             final month = int.parse(parts[1]);
             final year = int.parse(parts[2]);
             return '${month.toString().padLeft(2, '0')}/${day.toString().padLeft(2, '0')}/$year';
-          } catch (_) {
-            // If conversion fails, return as-is
+          } catch (e) {
+            if (kDebugMode) debugPrint('timeline.dart: error: $e');
           }
         }
       }
@@ -90,8 +91,8 @@ class Timeline {
             final month = int.parse(parts[1]);
             final day = int.parse(parts[2]);
             return '${month.toString().padLeft(2, '0')}/${day.toString().padLeft(2, '0')}/$year';
-          } catch (_) {
-            // If conversion fails, return as-is
+          } catch (e) {
+            if (kDebugMode) debugPrint('timeline.dart: error: $e');
           }
         }
       }

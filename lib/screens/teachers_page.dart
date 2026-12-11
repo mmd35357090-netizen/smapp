@@ -164,6 +164,7 @@ class _TeachersPageState extends State<TeachersPage> {
                   builder: (context, snapshot) {
                     return CircleAvatar(
                       radius: 30,
+                      backgroundColor: Colors.grey[400],
                       backgroundImage: snapshot.hasData 
                           ? (snapshot.data!.startsWith('http') 
                               ? NetworkImage(snapshot.data!) 

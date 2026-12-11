@@ -19,6 +19,7 @@ import 'online_course/course_lesson_content_page.dart';
 import 'online_course/online_course_assignment_page.dart';
 import '../models/online_exam.dart';
 import '../services/api/course_api.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class CoursePerformancePage extends StatefulWidget {
   final Map<String, dynamic> course;
@@ -138,7 +139,7 @@ class _CoursePerformancePageState extends State<CoursePerformancePage> {
                       
                   }
               } catch (e) {
-                  
+                if (kDebugMode) debugPrint('course_performance_page.dart: error: $e');
               }
           }
       }
@@ -618,7 +619,7 @@ class _CoursePerformancePageState extends State<CoursePerformancePage> {
              _loadCurriculum(silent: true);
           });
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('course_performance_page.dart: error: $e');
         }
         break;
       case 'assignment':
@@ -668,7 +669,7 @@ class _CoursePerformancePageState extends State<CoursePerformancePage> {
           
         }
       } catch (e) {
-        
+        if (kDebugMode) debugPrint('course_performance_page.dart: error: $e');
       }
     }
 
@@ -942,7 +943,7 @@ class _CoursePerformancePageState extends State<CoursePerformancePage> {
              }
          }
       } catch (e) {
-         
+        if (kDebugMode) debugPrint('course_performance_page.dart: error: $e');
       }
 
       
@@ -1011,7 +1012,7 @@ class _CoursePerformancePageState extends State<CoursePerformancePage> {
                       final res = await CourseApi.deleteCertificateFile(serverFileName!);
                       
                     } catch (e) {
-                      
+                      if (kDebugMode) debugPrint('course_performance_page.dart: error: $e');
                     }
                  });
               }
@@ -1081,7 +1082,7 @@ class _CoursePerformancePageState extends State<CoursePerformancePage> {
                       final res = await CourseApi.deleteCertificateFile(serverFileName!);
                       
                     } catch (e) {
-                      
+                      if (kDebugMode) debugPrint('course_performance_page.dart: error: $e');
                     }
                  });
               }
@@ -1159,9 +1160,9 @@ class _CoursePerformancePageState extends State<CoursePerformancePage> {
 
           http.Response response;
           if (isPost) {
-            response = await http.post(Uri.parse(url), headers: headers);
+            response = await http.post(Uri.parse(url), headers: headers).timeout(const Duration(seconds: 30));
           } else {
-            response = await http.get(Uri.parse(url), headers: headers);
+            response = await http.get(Uri.parse(url), headers: headers).timeout(const Duration(seconds: 30));
           }
 
           if (response.statusCode == 200) {
@@ -1188,7 +1189,9 @@ class _CoursePerformancePageState extends State<CoursePerformancePage> {
                    }
                    return false;
                 }
-              } catch (_) {}
+              } catch (e) {
+                if (kDebugMode) debugPrint('course_performance_page.dart: error: $e');
+              }
             }
           } else {
             
@@ -1214,7 +1217,7 @@ class _CoursePerformancePageState extends State<CoursePerformancePage> {
              
            }
          } catch (e) {
-           
+           if (kDebugMode) debugPrint('course_performance_page.dart: error: $e');
          }
       });
 
@@ -1682,7 +1685,7 @@ class _CoursePerformancePageState extends State<CoursePerformancePage> {
         }
       });
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('course_performance_page.dart: error: $e');
     } finally {
       setState(() {
         _loadingAttachments.remove(lessonId);

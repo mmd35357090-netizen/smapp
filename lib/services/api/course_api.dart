@@ -5,6 +5,7 @@ import '../../utils/url_manager.dart';
 import '../../utils/response_validator.dart';
 import '../../utils/dynamic_api_headers.dart';
 import '../../config/app_config.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class CourseApi {
   // Get course list
@@ -77,7 +78,7 @@ class CourseApi {
           'student_id': studentId,
         });
 
-        final response = await http.post(url, headers: headers, body: body);
+        final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
         if (response.statusCode == 200) {
           final cleanedBody = ResponseValidator.cleanJsonResponse(response.body);
@@ -87,7 +88,9 @@ class CourseApi {
           );
           return data;
         }
-      } catch (_) {}
+      } catch (e) {
+        if (kDebugMode) debugPrint('course_api.dart: error: $e');
+      }
     }
 
     return {
@@ -116,7 +119,7 @@ class CourseApi {
       final body = jsonEncode({'course_id': courseId});
       
       final curl = ResponseValidator.logAsCurl(url.toString(), headers, body);
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200) {
         final cleanedBody = ResponseValidator.cleanJsonResponse(response.body);
@@ -171,7 +174,7 @@ class CourseApi {
         });
 
         final curl = ResponseValidator.logAsCurl(url.toString(), headers, body);
-        final response = await http.post(url, headers: headers, body: body);
+        final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
         if (response.statusCode == 200) {
           final cleanedBody = ResponseValidator.cleanJsonResponse(response.body);
@@ -183,7 +186,9 @@ class CourseApi {
           data['debug_raw_body'] = response.body;
           return data;
         }
-      } catch (_) {}
+      } catch (e) {
+        if (kDebugMode) debugPrint('course_api.dart: error: $e');
+      }
     }
 
     return {
@@ -281,7 +286,7 @@ class CourseApi {
             //  // Reduce log noise
             ResponseValidator.logAsCurl(url.toString(), headers, body);
 
-            final response = await http.post(url, headers: headers, body: body);
+            final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
             if (response.statusCode == 200) {
               try {
@@ -300,7 +305,9 @@ class CourseApi {
               }
             }
         }
-      } catch (_) {}
+      } catch (e) {
+        if (kDebugMode) debugPrint('course_api.dart: error: $e');
+      }
     }
 
     return {
@@ -378,7 +385,7 @@ class CourseApi {
             //  // Reduce log noise
             ResponseValidator.logAsCurl(url.toString(), headers, body);
 
-            final response = await http.post(url, headers: headers, body: body);
+            final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
             if (response.statusCode == 200) {
               try {
@@ -388,7 +395,9 @@ class CourseApi {
               }
             }
         }
-      } catch (_) {}
+      } catch (e) {
+        if (kDebugMode) debugPrint('course_api.dart: error: $e');
+      }
     }
 
     return {
@@ -414,7 +423,7 @@ class CourseApi {
         'lesson_quiz_id': quizId, // Alias for backend compatibility
       });
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200) {
         // Use global ResponseValidator to clean and parse
@@ -472,7 +481,7 @@ class CourseApi {
       final url = Uri.parse(await AppConfig.getApiEndpoint('get_lessonattachments_by_lessonid'));
       final headers = await DynamicApiHeaders.getCompleteHeaders();
       final body = jsonEncode({'lesson_id': lessonId});
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200) {
         final cleanedBody = ResponseValidator.cleanJsonResponse(response.body);
@@ -526,7 +535,7 @@ class CourseApi {
         request.files.add(await http.MultipartFile.fromPath('file', filePath));
       }
 
-      final streamedResponse = await request.send();
+      final streamedResponse = await request.send().timeout(const Duration(seconds: 120));
       final responseBody = await streamedResponse.stream.bytesToString();
 
       if (streamedResponse.statusCode == 200) {
@@ -569,7 +578,7 @@ class CourseApi {
       // Use minimal headers for this specific call to match the working cURL exactly
       final headers = await DynamicApiHeaders.getCompleteHeaders();
 
-      final response = await http.post(url, headers: headers, body: '');
+      final response = await http.post(url, headers: headers, body: '').timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200) {
         final contentType = response.headers['content-type']?.toLowerCase() ?? '';
@@ -608,7 +617,7 @@ class CourseApi {
 
       final headers = await DynamicApiHeaders.getCompleteHeaders();
 
-      final response = await http.post(url, headers: headers);
+      final response = await http.post(url, headers: headers).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200) {
         try {

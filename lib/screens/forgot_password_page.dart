@@ -400,9 +400,10 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
     return Container(
       width: screenWidth * 0.8,
       height: 200,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         image: DecorationImage(
-          image: AssetImage('assets/images/img_forgot_password_illustration.png'), // Placeholder or actual if exists
+          image: const AssetImage('assets/images/img_forgot_password_illustration.png'),
+          onError: (error, stackTrace) {},
           fit: BoxFit.contain,
         ),
       ),

@@ -48,7 +48,7 @@ class ExaminationApi {
 
       try {
         final url = Uri.parse(endpoint);
-        final response = await http.post(url, headers: headers, body: requestBody);
+        final response = await http.post(url, headers: headers, body: requestBody).timeout(const Duration(seconds: 30));
 
         // Check if response is HTML (error page)
         if (ResponseValidator.isHtmlResponse(response.body)) {
@@ -161,7 +161,7 @@ class ExaminationApi {
 
           try {
             final url = Uri.parse(endpoint);
-        final response = await http.post(url, headers: headers, body: requestBody);
+        final response = await http.post(url, headers: headers, body: requestBody).timeout(const Duration(seconds: 30));
 
             // Check if response is HTML (error page)
             if (ResponseValidator.isHtmlResponse(response.body)) {
@@ -279,7 +279,7 @@ class ExaminationApi {
 
           try {
             final url = Uri.parse(endpoint);
-        final response = await http.post(url, headers: headers, body: requestBody);
+        final response = await http.post(url, headers: headers, body: requestBody).timeout(const Duration(seconds: 30));
 
             // Check if response is HTML (error page)
             if (ResponseValidator.isHtmlResponse(response.body)) {
@@ -380,7 +380,7 @@ class ExaminationApi {
         body: jsonEncode({
           'student_session_id': studentSessionId,
         }),
-      );
+      ).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200) {
         String responseBody = response.body;
@@ -457,7 +457,7 @@ class ExaminationApi {
         body: jsonEncode({
           'student_session_id': studentSessionId,
         }),
-      );
+      ).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200) {
         String responseBody = response.body;

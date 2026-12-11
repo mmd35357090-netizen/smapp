@@ -196,7 +196,7 @@ class AuthService {
         
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('auth_service.dart: error: $e');
     }
   }
 
@@ -209,7 +209,7 @@ class AuthService {
       await prefs.remove('site_url');
       
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('auth_service.dart: error: $e');
     }
   }
 
@@ -229,7 +229,7 @@ class AuthService {
       
       
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('auth_service.dart: error: $e');
     }
   }
 
@@ -245,25 +245,25 @@ class AuthService {
 
       // Test base URL connectivity
       try {
-        final baseResponse = await http.get(Uri.parse(baseUrl));
+        final baseResponse = await http.get(Uri.parse(baseUrl)).timeout(const Duration(seconds: 30));
         
       } catch (e) {
-        
+        if (kDebugMode) debugPrint('auth_service.dart: error: $e');
       }
 
       // Test API URL connectivity
       try {
-        final apiResponse = await http.get(Uri.parse(apiUrl));
+        final apiResponse = await http.get(Uri.parse(apiUrl)).timeout(const Duration(seconds: 30));
         
       } catch (e) {
-        
+        if (kDebugMode) debugPrint('auth_service.dart: error: $e');
       }
 
       // Test app configuration endpoint
       try {
         final appConfigUrl = '$baseUrl/${AppConfig.appConfigEndpoint}';
         
-        final appResponse = await http.get(Uri.parse(appConfigUrl));
+        final appResponse = await http.get(Uri.parse(appConfigUrl)).timeout(const Duration(seconds: 30));
         
         if (ResponseValidator.isHtmlResponse(appResponse.body)) {
           
@@ -272,7 +272,7 @@ class AuthService {
           
         }
       } catch (e) {
-        
+        if (kDebugMode) debugPrint('auth_service.dart: error: $e');
       }
 
       // Test common endpoints
@@ -285,7 +285,7 @@ class AuthService {
 
       for (final endpoint in testEndpoints) {
         try {
-          final response = await http.get(Uri.parse(endpoint));
+          final response = await http.get(Uri.parse(endpoint)).timeout(const Duration(seconds: 30));
           
           if (ResponseValidator.isHtmlResponse(response.body)) {
             
@@ -293,7 +293,7 @@ class AuthService {
             
           }
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('auth_service.dart: error: $e');
         }
       }
 
@@ -338,7 +338,7 @@ class AuthService {
           'password': password,
           'deviceToken': deviceToken,
         }),
-      );
+      ).timeout(const Duration(seconds: 30));
 
       
       
@@ -364,7 +364,7 @@ class AuthService {
               'password': password,
               'deviceToken': deviceToken,
             }),
-          );
+          ).timeout(const Duration(seconds: 30));
 
           
           
@@ -400,12 +400,11 @@ class AuthService {
                 };
               }
             } catch (parseError) {
-              
-              
+              if (kDebugMode) debugPrint('auth_service.dart: error: $parseError');
             }
           }
         } catch (altError) {
-          
+          if (kDebugMode) debugPrint('auth_service.dart: error: $altError');
         }
 
         return {'success': false, 'message': 'Login failed. Please try again.'};
@@ -641,13 +640,14 @@ class AuthService {
       loginData['record'] = newRecord;
       await prefs.setString(_loginDataKey, jsonEncode(loginData));
     } catch (e) {
-      // Fallback already handled by individual keys above
+      if (kDebugMode) debugPrint('auth_service.dart: error: $e');
     }
     
     // Re-register device token for the new student ID in the background (non-blocking)
     try {
       NotificationService.registerCurrentToken(force: true);
     } catch (e) {
+      if (kDebugMode) debugPrint('auth_service.dart: error: $e');
     }
   }
 
@@ -789,7 +789,7 @@ class AuthService {
       final response = await http.post(
         Uri.parse('$apiUrl/auth/validate'),
         headers: await getAuthHeaders(),
-      );
+      ).timeout(const Duration(seconds: 30));
 
       // Check if response is HTML (error page)
       if (ResponseValidator.isHtmlResponse(response.body)) {

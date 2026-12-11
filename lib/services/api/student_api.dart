@@ -57,7 +57,7 @@ class StudentApi {
             
             final url = Uri.parse(endpoint);
 
-            final response = await http.post(url, headers: headers, body: body);
+            final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
             
             
@@ -78,7 +78,7 @@ class StudentApi {
               return data;
             }
           } catch (e) {
-            
+            if (kDebugMode) debugPrint('student_api.dart: error: $e');
           }
         }
       }
@@ -159,7 +159,7 @@ class StudentApi {
       
       
 
-      final streamedResponse = await request.send();
+      final streamedResponse = await request.send().timeout(const Duration(seconds: 120));
       final response = await http.Response.fromStream(streamedResponse);
 
       
@@ -206,7 +206,7 @@ class StudentApi {
       
       
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       
       
@@ -284,7 +284,7 @@ class StudentApi {
               url, 
               headers: headers, 
               body: body,
-            );
+            ).timeout(const Duration(seconds: 30));
 
             
             
@@ -340,7 +340,7 @@ class StudentApi {
             };
           }
           } catch (e) {
-            
+            if (kDebugMode) debugPrint('student_api.dart: error: $e');
           }
         }
       }

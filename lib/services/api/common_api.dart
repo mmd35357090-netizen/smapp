@@ -38,7 +38,7 @@ class CommonApi {
           final url = Uri.parse(endpoint);
           final headers = await DynamicApiHeaders.getCompleteHeaders();
           
-          final response = await http.post(url, headers: headers, body: jsonEncode({}));
+          final response = await http.post(url, headers: headers, body: jsonEncode({})).timeout(const Duration(seconds: 30));
           
           if (response.statusCode == 200) {
             return {
@@ -49,7 +49,7 @@ class CommonApi {
             };
           }
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('common_api.dart: error: $e');
         }
       }
       
@@ -134,7 +134,7 @@ class CommonApi {
           try {
             final url = Uri.parse(endpoint);
 
-            final response = await http.post(url, headers: headers, body: body);
+            final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
             if (response.statusCode == 200 && !ResponseValidator.isHtmlResponse(response.body)) {
               
@@ -161,7 +161,7 @@ class CommonApi {
                   }
                 }
               } catch (e) {
-                
+                if (kDebugMode) debugPrint('common_api.dart: error: $e');
               }
               
               // Fallback to ResponseValidator
@@ -187,7 +187,7 @@ class CommonApi {
               return data;
             }
           } catch (e) {
-            
+            if (kDebugMode) debugPrint('common_api.dart: error: $e');
           }
         }
       }

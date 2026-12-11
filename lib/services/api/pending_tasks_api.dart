@@ -50,7 +50,7 @@ class PendingTasksApi {
       for (String endpoint in endpoints) {
         try {
           final url = Uri.parse(endpoint);
-          final response = await http.post(url, headers: headers, body: body);
+          final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
           
           // Check if response is HTML (error page)
           if (ResponseValidator.isHtmlResponse(response.body)) {
@@ -143,7 +143,7 @@ class PendingTasksApi {
             }
           }
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('pending_tasks_api.dart: error: $e');
         }
       }
 
@@ -181,7 +181,7 @@ class PendingTasksApi {
       await prefs.setString('session_cookie', cookie);
       
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('pending_tasks_api.dart: error: $e');
     }
   }
 
@@ -268,7 +268,7 @@ class PendingTasksApi {
       for (String endpoint in endpoints) {
         try {
           final url = Uri.parse(endpoint);
-          final response = await http.post(url, headers: headers, body: body);
+          final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
           
           if (response.statusCode == 200 && !ResponseValidator.isHtmlResponse(response.body)) {
             try {
@@ -376,7 +376,7 @@ class PendingTasksApi {
             Uri.parse(endpoint),
             headers: headers,
             body: body,
-          );
+          ).timeout(const Duration(seconds: 30));
 
           if (response.statusCode == 200 && !ResponseValidator.isHtmlResponse(response.body)) {
             final jsonData = jsonDecode(response.body);
@@ -394,7 +394,7 @@ class PendingTasksApi {
             }
           }
         } catch (e) {
-          // Continue to next endpoint
+          if (kDebugMode) debugPrint('pending_tasks_api.dart: error: $e');
         }
       }
 
@@ -491,11 +491,11 @@ class PendingTasksApi {
 
             http.Response response;
             if (variant['type'] == 'json') {
-              response = await http.post(url, headers: variantHeaders, body: jsonEncode(bodyMap));
+              response = await http.post(url, headers: variantHeaders, body: jsonEncode(bodyMap)).timeout(const Duration(seconds: 30));
             } else {
               // Create form-encoded body string
               final formBody = bodyMap.entries.map((e) => '${Uri.encodeComponent(e.key)}=${Uri.encodeComponent(e.value.toString())}').join('&');
-              response = await http.post(url, headers: variantHeaders, body: formBody);
+              response = await http.post(url, headers: variantHeaders, body: formBody).timeout(const Duration(seconds: 30));
             }
             
             if (response.statusCode == 200 && !ResponseValidator.isHtmlResponse(response.body)) {
@@ -518,7 +518,7 @@ class PendingTasksApi {
               }
             }
           } catch (e) {
-            // Continue
+            if (kDebugMode) debugPrint('pending_tasks_api.dart: error: $e');
           }
         }
       }
@@ -558,7 +558,7 @@ class PendingTasksApi {
         'status': isCompleted ? 'no' : 'yes', 
       });
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200 && !ResponseValidator.isHtmlResponse(response.body)) {
         final data = jsonDecode(response.body);

@@ -64,7 +64,7 @@ class TeacherApi {
             
             final url = Uri.parse(endpoint);
 
-            final response = await http.post(url, headers: headers, body: body);
+            final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
             
             
@@ -123,8 +123,7 @@ class TeacherApi {
                   };
                 }
               } catch (e) {
-                
-                
+                if (kDebugMode) debugPrint('teacher_api.dart: error: $e');
               }
               
               // Fallback to ResponseValidator
@@ -152,7 +151,7 @@ class TeacherApi {
               return data;
             }
           } catch (e) {
-            
+            if (kDebugMode) debugPrint('teacher_api.dart: error: $e');
           }
         }
       }
@@ -199,7 +198,7 @@ class TeacherApi {
       
       
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       
       
@@ -273,7 +272,7 @@ class TeacherApi {
         for (final body in bodyVariants) {
           try {
             
-            final response = await http.post(Uri.parse(endpoint), headers: headers, body: body);
+            final response = await http.post(Uri.parse(endpoint), headers: headers, body: body).timeout(const Duration(seconds: 30));
 
             
             
@@ -290,7 +289,7 @@ class TeacherApi {
               // If the response was successful but empty, keep trying other variants
             }
           } catch (e) {
-            
+            if (kDebugMode) debugPrint('teacher_api.dart: error: $e');
           }
         }
       }
@@ -383,7 +382,7 @@ class TeacherApi {
       
       
 
-      final response = await http.post(Uri.parse(endpoint), headers: headers, body: body);
+      final response = await http.post(Uri.parse(endpoint), headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       
       
@@ -529,7 +528,7 @@ class TeacherApi {
         };
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('teacher_api.dart: error: $e');
     }
 
     final validated = ResponseValidator.validateAndParseJson(responseBody, 'reviews');
@@ -615,8 +614,7 @@ class TeacherApi {
         };
       }
     } catch (e) {
-      
-      
+      if (kDebugMode) debugPrint('teacher_api.dart: error: $e');
     }
 
     final validated = ResponseValidator.validateAndParseJson(responseBody, 'teachers');
@@ -657,7 +655,7 @@ class TeacherApi {
       
       
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       
       

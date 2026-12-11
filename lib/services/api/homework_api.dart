@@ -73,7 +73,9 @@ class HomeworkApi {
               final Map<String, dynamic> data = jsonDecode(response.body);
               return data;
             }
-          } catch (_) {}
+          } catch (e) {
+            if (kDebugMode) debugPrint('homework_api.dart: error: $e');
+          }
           return null;
         }());
       }
@@ -136,13 +138,15 @@ class HomeworkApi {
       for (String endpoint in endpoints) {
         try {
           final url = Uri.parse(endpoint);
-          final response = await http.post(url, headers: headers, body: body);
+          final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
           if (response.statusCode == 200 &&
               !ResponseValidator.isHtmlResponse(response.body)) {
             return jsonDecode(response.body);
           }
-        } catch (_) {}
+        } catch (e) {
+          if (kDebugMode) debugPrint('homework_api.dart: error: $e');
+        }
       }
 
       return {
@@ -229,9 +233,13 @@ class HomeworkApi {
                       };
                     }
                   }
-                } catch (_) {}
+                } catch (e) {
+                  if (kDebugMode) debugPrint('homework_api.dart: error: $e');
+                }
               }
-            } catch (_) {}
+            } catch (e) {
+              if (kDebugMode) debugPrint('homework_api.dart: error: $e');
+            }
             return null;
           }());
         }
@@ -428,7 +436,7 @@ class HomeworkApi {
         }
       }
 
-      final streamedResponse = await request.send();
+      final streamedResponse = await request.send().timeout(const Duration(seconds: 120));
       final responseBody = await streamedResponse.stream.bytesToString();
 
       // Check if response is HTML (database error page)

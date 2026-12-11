@@ -19,6 +19,7 @@ import 'pdf_viewer_page.dart';
 import 'document_viewer_page.dart';
 import '../widgets/translated_text.dart';
 import '../widgets/enterprise_ui_components.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 const _homeworkUploadPrefix = 'uploads/homework/';
 
@@ -1255,6 +1256,7 @@ class _UploadHomeworkPageState extends State<UploadHomeworkPage> {
         }
       }
     } catch (e) {
+      if (kDebugMode) debugPrint('homework_page.dart: error: $e');
     }
   }
 
@@ -1277,6 +1279,7 @@ class _UploadHomeworkPageState extends State<UploadHomeworkPage> {
         return Color(int.parse('0x$hexColor'));
       }
     } catch (e) {
+      if (kDebugMode) debugPrint('homework_page.dart: error: $e');
     }
     return null;
   }

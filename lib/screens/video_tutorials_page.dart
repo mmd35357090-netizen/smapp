@@ -4,6 +4,7 @@ import '../services/auth_service.dart';
 import 'dart:io' show Platform;
 import 'course_detail_page.dart';
 import 'course_payment_page.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class VideoTutorialsPage extends StatefulWidget {
   const VideoTutorialsPage({super.key});
@@ -95,9 +96,7 @@ class _VideoTutorialsPageState extends State<VideoTutorialsPage> {
           return; // Success, exit early
         }
         } catch (apiError) {
-          
-          
-          
+          if (kDebugMode) debugPrint('video_tutorials_page.dart: error: $apiError');
         }
       }
       

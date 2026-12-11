@@ -466,7 +466,7 @@ class EnterpriseApiService {
       
       
       
-      final response = await request.send();
+      final response = await request.send().timeout(const Duration(seconds: 120));
       final responseBody = await response.stream.bytesToString();
       
       

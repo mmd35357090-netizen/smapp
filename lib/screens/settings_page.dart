@@ -225,6 +225,7 @@ class _SettingsPageState extends State<SettingsPage> {
     }
     
     final success = await CurrencyApi.updateStudentLanguage(languageId: languageId);
+    if (!mounted) return;
     if (success) {
       setState(() {
         selectedLanguageId = languageId;
@@ -236,6 +237,7 @@ class _SettingsPageState extends State<SettingsPage> {
       await translationProvider.changeLanguage(languageCode, languageName);
       
       await appConfigProvider.refreshConfig();
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Language updated to $languageName')),
       );
@@ -255,6 +257,7 @@ class _SettingsPageState extends State<SettingsPage> {
       orElse: () => {},
     );
     final success = await CurrencyApi.updateStudentCurrency(currencyId: currencyId);
+    if (!mounted) return;
     if (success) {
       final updatedLabel = option['short_name'] ??
                 option['code'] ??
@@ -268,6 +271,7 @@ class _SettingsPageState extends State<SettingsPage> {
       appConfigProvider.setSelectedCurrencyId(currencyId);
       _saveSettings();
       await appConfigProvider.refreshConfig();
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Currency updated successfully')),
       );

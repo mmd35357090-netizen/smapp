@@ -89,10 +89,6 @@ class SessionManager {
         await AppConfig.setStudentId(studentId);
       }
       
-      if (studentId != null) {
-        await AppConfig.setStudentId(studentId);
-      }
-      
       return true;
     } catch (e) {
       return false;
@@ -128,8 +124,6 @@ class SessionManager {
       if (!sessionInfo['session_active']) {
         return false;
       }
-      
-      return true;
       
       return true;
     } catch (e) {

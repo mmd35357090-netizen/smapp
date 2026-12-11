@@ -7,6 +7,7 @@ import '../widgets/translated_text.dart';
 import '../widgets/enterprise_ui_components.dart';
 import 'exam_schedule_page.dart';
 import 'exam_result_page.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class ExaminationPage extends StatefulWidget {
   const ExaminationPage({super.key});
@@ -133,7 +134,7 @@ class _ExaminationPageState extends State<ExaminationPage> {
                 try {
                   examToDate = DateTime.parse('$examToStr 23:59:59');
                 } catch (e2) {
-                  
+                  if (kDebugMode) debugPrint('examination_page.dart: error: $e2');
                 }
               }
 
@@ -149,7 +150,7 @@ class _ExaminationPageState extends State<ExaminationPage> {
               }
             }
           } catch (e) {
-            
+            if (kDebugMode) debugPrint('examination_page.dart: error: $e');
           }
         }
 
@@ -603,7 +604,7 @@ class _ExaminationPageState extends State<ExaminationPage> {
         );
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('examination_page.dart: error: $e');
     }
   }
 

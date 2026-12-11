@@ -142,7 +142,7 @@ class _DocumentViewerPageState extends State<DocumentViewerPage> {
       });
 
       // Download file to temporary directory
-      final response = await http.get(Uri.parse(widget.documentUrl));
+      final response = await http.get(Uri.parse(widget.documentUrl)).timeout(const Duration(seconds: 30));
       if (response.statusCode != 200) {
         throw Exception('Failed to download file: ${response.statusCode}');
       }

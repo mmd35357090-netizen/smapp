@@ -42,7 +42,7 @@ class LessonApi {
       
 
       final url = Uri.parse(endpoint);
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       
       
@@ -127,7 +127,7 @@ class LessonApi {
       
       
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       
       
@@ -242,7 +242,7 @@ class LessonApi {
       
       
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       
       
@@ -343,7 +343,7 @@ class LessonApi {
       
       
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       
       
@@ -536,7 +536,7 @@ class LessonApi {
       
       
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
       
 
       if (response.statusCode == 200) {
@@ -962,7 +962,7 @@ class LessonApi {
       
       
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       
       

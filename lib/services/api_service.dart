@@ -424,7 +424,72 @@ static Future<Map<String, dynamic>> verifySchoolRegistration(
   /// - Smart School Online Course: ssoclc
   /// - Smart School Zoom Live Classes: sszlc
   /// - Smart School Gmeet Live Class: ssglc
+  static const Duration _addonCacheTtl = Duration(days: 7);
+  static const Duration _addonGraceTtl = Duration(days: 30);
+
   static Future<Map<String, dynamic>> verifyAddon(String siteUrl, String addonType) async {
+    // A successful verification is remembered on this phone, so the licence
+    // server is not called again on every tap.
+    final cacheKey = 'addon_verified_${siteUrl.trim()}_$addonType';
+    SharedPreferences? prefs;
+    int? verifiedAt;
+    try {
+      prefs = await SharedPreferences.getInstance();
+      verifiedAt = prefs.getInt(cacheKey);
+    } catch (e) {
+      if (kDebugMode) debugPrint('api_service.dart: addon cache read error: $e');
+    }
+
+    final now = DateTime.now().millisecondsSinceEpoch;
+    if (verifiedAt != null) {
+      final age = now - verifiedAt;
+      if (age >= 0 && age < _addonCacheTtl.inMilliseconds) {
+        return {'status': 1, 'message': 'Verified', 'cached': true};
+      }
+    }
+
+    final result = await _verifyAddonRemote(siteUrl, addonType);
+    final status = result['status'];
+    final isVerified = status == 1 || status == true || status == '1';
+
+    if (isVerified) {
+      try {
+        await prefs?.setInt(cacheKey, now);
+      } catch (e) {
+        if (kDebugMode) debugPrint('api_service.dart: addon cache write error: $e');
+      }
+      return result;
+    }
+
+    // If the server could not be reached (not a "not licensed" answer),
+    // keep a feature that was verified within the last 30 days working.
+    final message = (result['message'] ?? '').toString();
+    final connectionProblem = message.startsWith('Error:') ||
+        message.startsWith('Failed to verify') ||
+        message.startsWith('Unable to verify');
+    if (connectionProblem && verifiedAt != null) {
+      final age = now - verifiedAt;
+      if (age >= 0 && age < _addonGraceTtl.inMilliseconds) {
+        return {'status': 1, 'message': 'Verified', 'cached': true};
+      }
+    }
+    return result;
+  }
+
+  /// Checks all addons quietly in the background (only the ones not cached),
+  /// so the first tap on a feature is instant.
+  static Future<void> prefetchAddonVerification(String siteUrl) async {
+    const types = ['ssoclc', 'sszlc', 'ssglc', 'ssbr', 'sscbse'];
+    await Future.wait(types.map((t) async {
+      try {
+        await verifyAddon(siteUrl, t);
+      } catch (e) {
+        if (kDebugMode) debugPrint('api_service.dart: addon prefetch error: $e');
+      }
+    }));
+  }
+
+  static Future<Map<String, dynamic>> _verifyAddonRemote(String siteUrl, String addonType) async {
     try {
       // Ensure siteUrl ends with /
       String formattedUrl = siteUrl;

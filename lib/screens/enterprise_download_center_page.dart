@@ -5,6 +5,7 @@ import '../services/api_service.dart';
 import '../services/auth_service.dart';
 import '../widgets/enterprise_ui_components.dart';
 import '../widgets/translated_text.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class EnterpriseDownloadCenterPage extends StatefulWidget {
   const EnterpriseDownloadCenterPage({super.key});
@@ -52,12 +53,14 @@ class _EnterpriseDownloadCenterPageState extends State<EnterpriseDownloadCenterP
           if (entry.value is List) {
             try {
               return List<Map<String, dynamic>>.from(entry.value);
-            } catch (_) {}
+            } catch (e) {
+              if (kDebugMode) debugPrint('enterprise_download_center_page.dart: error: $e');
+            }
           }
         }
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('enterprise_download_center_page.dart: error: $e');
     }
     return [];
   }
@@ -104,7 +107,7 @@ class _EnterpriseDownloadCenterPageState extends State<EnterpriseDownloadCenterP
           parsedContents = _extractList(legacy, ['data', 'downloads', 'contents']);
           
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('enterprise_download_center_page.dart: error: $e');
         }
       }
       if (parsedVideos.isEmpty) {
@@ -113,7 +116,7 @@ class _EnterpriseDownloadCenterPageState extends State<EnterpriseDownloadCenterP
           parsedVideos = _extractList(legacyV, ['result', 'tutorials', 'data', 'videos']);
           
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('enterprise_download_center_page.dart: error: $e');
         }
       }
 

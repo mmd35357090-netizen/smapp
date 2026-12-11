@@ -5,6 +5,7 @@ import '../services/api/library_api.dart';
 import '../services/auth_service.dart';
 import '../providers/app_config_provider.dart';
 import '../widgets/enterprise_ui_components.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class LibraryPage extends StatefulWidget {
   const LibraryPage({super.key});
@@ -716,7 +717,7 @@ class _LibraryPageState extends State<LibraryPage> {
         return '${dateTime.day.toString().padLeft(2, '0')}/${dateTime.month.toString().padLeft(2, '0')}/${dateTime.year}';
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('library_page.dart: error: $e');
     }
     return date.toString();
   }
@@ -874,7 +875,7 @@ class _LibraryPageState extends State<LibraryPage> {
         return '\$${value.toStringAsFixed(1)}';
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('library_page.dart: error: $e');
     }
     return price.toString();
   }

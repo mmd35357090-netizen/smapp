@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'payment_success_page.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class PaymentWebViewPage extends StatefulWidget {
   final String url;
@@ -93,7 +94,9 @@ class _PaymentWebViewPageState extends State<PaymentWebViewPage> {
       }
       
       ref = uri.queryParameters['reference'] ?? uri.queryParameters['transaction_id'] ?? uri.queryParameters['order_id'];
-    } catch (_) {}
+    } catch (e) {
+      if (kDebugMode) debugPrint('payment_webview_page.dart: error: $e');
+    }
 
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(

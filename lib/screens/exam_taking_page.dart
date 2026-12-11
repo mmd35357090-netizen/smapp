@@ -10,6 +10,7 @@ import 'package:schoolapp/widgets/translated_text.dart';
 import 'online_exam_result_page.dart';
 import 'package:file_picker/file_picker.dart';
 import 'dart:io';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class ExamTakingPage extends StatefulWidget {
   final OnlineExam onlineExam;
@@ -223,7 +224,7 @@ class _ExamTakingPageState extends State<ExamTakingPage> {
             }
           }
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('exam_taking_page.dart: error: $e');
         }
       }
 

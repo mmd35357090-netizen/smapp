@@ -5,6 +5,7 @@ import '../services/api_service.dart';
 import '../services/auth_service.dart';
 import '../widgets/translated_text.dart';
 import '../widgets/enterprise_ui_components.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class ZoomLiveClassesPage extends StatefulWidget {
   const ZoomLiveClassesPage({super.key});
@@ -172,9 +173,7 @@ class _ZoomLiveClassesPageState extends State<ZoomLiveClassesPage> {
           
         }
       } catch (apiError) {
-        
-        
-        // Continue to fallback data
+        if (kDebugMode) debugPrint('zoom_live_classes_page.dart: error: $apiError');
       }
 
       // If API fails or returns no data, show error instead of sample data
@@ -267,13 +266,13 @@ class _ZoomLiveClassesPageState extends State<ZoomLiveClassesPage> {
             if (timestamp != null) {
               return DateTime.fromMillisecondsSinceEpoch(timestamp * 1000);
             }
-          } catch (_) {
-            // Ignore
+          } catch (e) {
+            if (kDebugMode) debugPrint('zoom_live_classes_page.dart: error: $e');
           }
         }
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('zoom_live_classes_page.dart: error: $e');
     }
     return null;
   }

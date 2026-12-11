@@ -36,6 +36,20 @@ class _AddVisitorPageState extends State<AddVisitorPage> {
     _dateController.text = _formatDisplayDate(DateTime.now());
   }
 
+  @override
+  void dispose() {
+    _purposeController.dispose();
+    _nameController.dispose();
+    _contactController.dispose();
+    _idProofController.dispose();
+    _noOfPeopleController.dispose();
+    _dateController.dispose();
+    _inTimeController.dispose();
+    _outTimeController.dispose();
+    _noteController.dispose();
+    super.dispose();
+  }
+
   String _formatApiDate(DateTime date) {
     return "${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}";
   }

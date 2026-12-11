@@ -15,6 +15,7 @@ import 'pdf_viewer_page.dart';
 import 'document_viewer_page.dart';
 import '../widgets/translated_text.dart';
 import '../widgets/enterprise_ui_components.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class DailyAssignmentPage extends StatefulWidget {
   const DailyAssignmentPage({super.key});
@@ -893,8 +894,8 @@ class _DailyAssignmentPageState extends State<DailyAssignmentPage> {
           year += 2000;
         }
         return DateTime(year, month, day);
-      } catch (_) {
-        // Continue to next fallback
+      } catch (e) {
+        if (kDebugMode) debugPrint('daily_assignment_page.dart: error: $e');
       }
     }
 

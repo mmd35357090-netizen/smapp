@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../providers/app_config_provider.dart';
 import '../widgets/enterprise_ui_components.dart';
 import '../widgets/translated_text.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class LessonPage extends StatefulWidget {
   const LessonPage({super.key});
@@ -104,7 +105,7 @@ class _LessonPageState extends State<LessonPage> {
                   'attachment': lesson.attachment,
                 });
               } catch (e) {
-                
+                if (kDebugMode) debugPrint('lesson_page.dart: error: $e');
               }
             }
           }

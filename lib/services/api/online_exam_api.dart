@@ -44,7 +44,7 @@ class OnlineExamApi {
         'exam_type': examType,
       }); // Match exact API spec: {"student_id":"1","exam_type":"closed"} or {"student_id":"1","exam_type":" "}
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
       
 
       if (response.statusCode == 200) {
@@ -128,7 +128,7 @@ class OnlineExamApi {
 
       final body = jsonEncode(bodyMap);
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200) {
         final cleanedBody = ResponseValidator.cleanJsonResponse(response.body);
@@ -242,7 +242,7 @@ class OnlineExamApi {
         }
       }
 
-      final streamedResponse = await request.send();
+      final streamedResponse = await request.send().timeout(const Duration(seconds: 120));
       final responseBody = await streamedResponse.stream.bytesToString();
 
       if (streamedResponse.statusCode == 200) {
@@ -298,7 +298,7 @@ class OnlineExamApi {
         'rows': rows,
       }); // Match exact API spec: {"onlineexam_student_id":"10977","student_id":"1","class_id":"1","section_id":"1","rows":[{"onlineexam_student_id":"10977","question_type":"singlechoice","onlineexam_question_id":"2866","select_option":"opt_b"}]}
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200) {
         try {
@@ -351,7 +351,7 @@ class OnlineExamApi {
         if (studentId != null) 'student_id': studentId,
       }); // Match exact API spec: {"onlineexam_student_id":"10976","exam_id":"339"}
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200) {
         final cleanedBody = ResponseValidator.cleanJsonResponse(response.body);
@@ -422,7 +422,9 @@ class OnlineExamApi {
             try {
               final examEndDate = DateTime.parse(examTo);
               isPastDue = DateTime.now().isAfter(examEndDate);
-            } catch (_) {}
+            } catch (e) {
+              if (kDebugMode) debugPrint('online_exam_api.dart: error: $e');
+            }
           }
 
           if (isPastDue || isAttempted) {
@@ -459,7 +461,7 @@ class OnlineExamApi {
                     'exam_id': examId,
                   });
 
-                  final response = await http.post(url, headers: headers, body: body);
+                  final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
                   if (response.statusCode == 200) {
                     final cleanedBody = ResponseValidator.cleanJsonResponse(response.body);
@@ -475,13 +477,13 @@ class OnlineExamApi {
                     }
                   }
                 } catch (e) {
-                  
+                  if (kDebugMode) debugPrint('online_exam_api.dart: error: $e');
                 }
               }
             }
           }
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('online_exam_api.dart: error: $e');
         }
       }
 
@@ -533,7 +535,7 @@ class OnlineExamApi {
                 isCurrentlyOpen = true;
               }
             } catch (e) {
-              
+              if (kDebugMode) debugPrint('online_exam_api.dart: error: $e');
             }
           }
           
@@ -554,7 +556,7 @@ class OnlineExamApi {
                   }
                 }
               } catch (e) {
-                
+                if (kDebugMode) debugPrint('online_exam_api.dart: error: $e');
               }
             }
             
@@ -627,7 +629,7 @@ class OnlineExamApi {
             'exam_type': examType,
           });
 
-          final response = await http.post(url, headers: headers, body: body);
+          final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
           if (response.statusCode == 200) {
             final cleanedBody = ResponseValidator.cleanJsonResponse(response.body);
@@ -638,7 +640,7 @@ class OnlineExamApi {
             }
           }
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('online_exam_api.dart: error: $e');
         }
       }
       

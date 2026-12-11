@@ -8,6 +8,7 @@ import '../utils/url_manager.dart';
 import 'leave_page.dart';
 import '../widgets/translated_text.dart';
 import '../widgets/enterprise_ui_components.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class LeaveListPage extends StatefulWidget {
   const LeaveListPage({super.key});
@@ -419,7 +420,7 @@ class _LeaveListPageState extends State<LeaveListPage> {
       try {
         parsedDate = DateTime.parse(cleanDate);
       } catch (e) {
-        // If DateTime.parse fails, try manual parsing
+        if (kDebugMode) debugPrint('leave_list_page.dart: error: $e');
       }
       
       // If DateTime.parse didn't work, try manual parsing for common formats
@@ -437,7 +438,7 @@ class _LeaveListPageState extends State<LeaveListPage> {
                   int.parse(dateParts[2]),
                 );
               } catch (e) {
-                
+                if (kDebugMode) debugPrint('leave_list_page.dart: error: $e');
               }
             }
           }
@@ -455,7 +456,7 @@ class _LeaveListPageState extends State<LeaveListPage> {
                   int.parse(dateParts[0]),
                 );
               } catch (e) {
-                
+                if (kDebugMode) debugPrint('leave_list_page.dart: error: $e');
               }
             }
           }
@@ -473,7 +474,7 @@ class _LeaveListPageState extends State<LeaveListPage> {
                   int.parse(dateParts[0]),
                 );
               } catch (e) {
-                
+                if (kDebugMode) debugPrint('leave_list_page.dart: error: $e');
               }
             }
           }
@@ -491,7 +492,7 @@ class _LeaveListPageState extends State<LeaveListPage> {
                   int.parse(dateParts[2]),
                 );
               } catch (e) {
-                
+                if (kDebugMode) debugPrint('leave_list_page.dart: error: $e');
               }
             }
           }

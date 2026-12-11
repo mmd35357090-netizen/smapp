@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/cbse_exam.dart';
 import '../widgets/translated_text.dart';
+import '../config/fixed_url.dart';
 
 class CBSEExamSchedulePage extends StatefulWidget {
   final List<CBSEExam> exams;
@@ -483,7 +484,7 @@ class _CBSEExamSchedulePageState extends State<CBSEExamSchedulePage> {
         if (url.startsWith('http')) {
           return url;
         }
-        final base = Uri.parse('https://demo.smart-school.in');
+        final base = Uri.parse(kFixedBaseUrl);
         return base.resolve(url).toString();
       }
     }

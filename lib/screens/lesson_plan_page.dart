@@ -9,6 +9,7 @@ import 'dart:convert';
 import '../widgets/translated_text.dart';
 import 'syllabus_detail_page.dart';
 import '../widgets/enterprise_ui_components.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class LessonPlanPage extends StatefulWidget {
   const LessonPlanPage({super.key});
@@ -117,7 +118,7 @@ class _LessonPlanPageState extends State<LessonPlanPage> {
                   dayLessons.add(lesson);
                   
                 } catch (e) {
-                  
+                  if (kDebugMode) debugPrint('lesson_plan_page.dart: error: $e');
                 }
               }
             }

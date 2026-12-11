@@ -152,7 +152,7 @@ class StudentBehaviourApi {
             headers: headers,
             body: body,
             encoding: utf8, // Explicitly set UTF-8 encoding
-          );
+          ).timeout(const Duration(seconds: 30));
 
           
           
@@ -355,8 +355,7 @@ class StudentBehaviourApi {
                 
               }
             } catch (parseError) {
-              
-              
+              if (kDebugMode) debugPrint('student_behaviour_api.dart: error: $parseError');
             }
 
             // Fallback to ResponseValidator - try to parse again
@@ -399,7 +398,7 @@ class StudentBehaviourApi {
                 'behaviour_settings': fallbackData['behaviour_settings'],
               };
             } catch (fallbackError) {
-              
+              if (kDebugMode) debugPrint('student_behaviour_api.dart: error: $fallbackError');
             }
 
             // Last resort - return empty structure
@@ -414,7 +413,7 @@ class StudentBehaviourApi {
             };
           }
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('student_behaviour_api.dart: error: $e');
         }
       }
 
@@ -500,7 +499,7 @@ class StudentBehaviourApi {
           
           final url = Uri.parse(endpoint);
 
-          final response = await http.post(url, headers: headers, body: body);
+          final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
           
           
@@ -544,7 +543,7 @@ class StudentBehaviourApi {
                 };
               }
             } catch (parseError) {
-              
+              if (kDebugMode) debugPrint('student_behaviour_api.dart: error: $parseError');
             }
 
             // Fallback to ResponseValidator
@@ -567,7 +566,7 @@ class StudentBehaviourApi {
             return data;
           }
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('student_behaviour_api.dart: error: $e');
         }
       }
 
@@ -649,7 +648,7 @@ class StudentBehaviourApi {
       
       
 
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       
       
@@ -770,7 +769,7 @@ class StudentBehaviourApi {
             Uri.parse(endpoint),
             headers: headers,
             body: body,
-          );
+          ).timeout(const Duration(seconds: 30));
           
           
 
@@ -804,11 +803,11 @@ class StudentBehaviourApi {
                 'message': message ?? 'Failed to delete comment',
               };
             } catch (e) {
-              
+              if (kDebugMode) debugPrint('student_behaviour_api.dart: error: $e');
             }
           }
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('student_behaviour_api.dart: error: $e');
         }
       }
 
@@ -840,7 +839,7 @@ class StudentBehaviourApi {
       await prefs.setString('session_cookie', cookie);
       
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('student_behaviour_api.dart: error: $e');
     }
   }
 }

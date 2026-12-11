@@ -4,6 +4,7 @@ import 'package:schoolapp/services/api/online_exam_api.dart';
 import 'package:flutter_html/flutter_html.dart';
 import '../widgets/translated_text.dart';
 import '../services/auth_service.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class OnlineExamResultPage extends StatefulWidget {
   final OnlineExam exam;
@@ -157,7 +158,9 @@ class _OnlineExamResultPageState extends State<OnlineExamResultPage> {
         if (total > 0) {
           calcFromQuestions = (correct / total * 100);
         }
-      } catch (_) {}
+      } catch (e) {
+        if (kDebugMode) debugPrint('online_exam_result_page.dart: error: $e');
+      }
     }
 
     // 2. If API percentage is missing or suspicious (e.g. 0 or > 100), use calculation
@@ -183,7 +186,9 @@ class _OnlineExamResultPageState extends State<OnlineExamResultPage> {
                 if (p > 100.1 && score <= 100.1) p = score;
                 displayPercentage = p.toStringAsFixed(2);
              }
-          } catch (_) {}
+          } catch (e) {
+            if (kDebugMode) debugPrint('online_exam_result_page.dart: error: $e');
+          }
        }
     }
 
@@ -201,7 +206,9 @@ class _OnlineExamResultPageState extends State<OnlineExamResultPage> {
       final p = double.parse(displayPercentage);
       final pp = double.parse(displayPassingPercentage);
       calculatedPassed = p >= pp;
-    } catch (_) {}
+    } catch (e) {
+      if (kDebugMode) debugPrint('online_exam_result_page.dart: error: $e');
+    }
 
     final isPassed = examStatus == 'pass' || examStatus == 'passed' || examStatus == 'success' || 
                     (examStatus == 'n/a' && calculatedPassed);

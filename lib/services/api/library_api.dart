@@ -94,7 +94,7 @@ class LibraryApi {
 
       // Make request
       final url = Uri.parse(endpoint);
-      final response = await http.post(url, headers: headers, body: body);
+      final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
       
       
@@ -259,7 +259,7 @@ class LibraryApi {
 
       // Make GET request (no body)
       final url = Uri.parse(endpoint);
-      final response = await http.get(url, headers: headers);
+      final response = await http.get(url, headers: headers).timeout(const Duration(seconds: 30));
 
       
       

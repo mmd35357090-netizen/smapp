@@ -307,7 +307,7 @@ class AppConfigProvider extends ChangeNotifier {
         notifyListeners(); // Update UI immediately with cached data
       }
     } catch (e) {
-
+      if (kDebugMode) debugPrint('app_config_provider.dart: error: $e');
     }
 
     // Load base URL and cached logo locally first
@@ -327,6 +327,7 @@ class AppConfigProvider extends ChangeNotifier {
 
       notifyListeners(); // Update UI immediately with cached data
     } catch (e) {
+      if (kDebugMode) debugPrint('app_config_provider.dart: error: $e');
     }
 
     try {

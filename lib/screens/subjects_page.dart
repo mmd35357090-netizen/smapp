@@ -4,6 +4,7 @@ import '../services/api/lesson_api.dart';
 import '../services/auth_service.dart';
 import '../widgets/translated_text.dart';
 import '../widgets/enterprise_ui_components.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class SubjectsPage extends StatefulWidget {
   const SubjectsPage({super.key});
@@ -105,7 +106,7 @@ class _SubjectsPageState extends State<SubjectsPage> {
             
           }
         } catch (syllabusError) {
-          
+          if (kDebugMode) debugPrint('subjects_page.dart: error: $syllabusError');
         }
       }
       

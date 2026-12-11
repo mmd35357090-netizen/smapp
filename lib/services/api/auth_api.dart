@@ -47,14 +47,14 @@ class AuthApi {
           testUrl,
           headers: headers,
           body: testBody,
-        );
+        ).timeout(const Duration(seconds: 30));
         
         
         
         
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('auth_api.dart: error: $e');
     }
   }
 
@@ -69,11 +69,10 @@ class AuthApi {
         
         
       } catch (e) {
-        
-        
+        if (kDebugMode) debugPrint('auth_api.dart: error: $e');
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('auth_api.dart: error: $e');
     }
   }
 
@@ -97,7 +96,7 @@ class AuthApi {
         url,
         headers: headers,
         body: jsonEncode(body),
-      );
+      ).timeout(const Duration(seconds: 30));
 
       
       
@@ -144,7 +143,7 @@ class AuthApi {
         url,
         headers: headers,
         body: jsonEncode(body),
-      );
+      ).timeout(const Duration(seconds: 30));
 
       final responseData = jsonDecode(response.body);
       

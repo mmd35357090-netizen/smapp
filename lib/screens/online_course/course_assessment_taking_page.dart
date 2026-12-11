@@ -118,7 +118,7 @@ class _CourseAssessmentTakingPageState extends State<CourseAssessmentTakingPage>
       
       debugCurl = "curl -X POST \"$url\" -H \"Content-Type: application/json\" ... -d '$body'";
       
-      var response = await http.post(url, headers: headers, body: body);
+      var response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
       debugResponse = response.body;
 
       if (response.statusCode == 200) {

@@ -88,7 +88,7 @@ class AttendanceApi {
         String label,
       ) async {
         final bodyStr = jsonEncode(bodyMap);
-        final res = await http.post(url, headers: headers, body: bodyStr);
+        final res = await http.post(url, headers: headers, body: bodyStr).timeout(const Duration(seconds: 30));
 
         if (res.statusCode != 200 || res.body.contains('<!DOCTYPE html>')) {
           return {'status': 0};
@@ -138,7 +138,9 @@ class AttendanceApi {
               if (result != null && result['status'] == 1) {
                 return result;
               }
-            } catch (_) {}
+            } catch (e) {
+              if (kDebugMode) debugPrint('attendance_api.dart: error: $e');
+            }
             return null;
           }());
         }

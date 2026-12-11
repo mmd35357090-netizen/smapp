@@ -57,7 +57,7 @@ class HostelApi {
             
             final url = Uri.parse(endpoint);
 
-            final response = await http.post(url, headers: headers, body: body);
+            final response = await http.post(url, headers: headers, body: body).timeout(const Duration(seconds: 30));
 
             
             
@@ -91,7 +91,7 @@ class HostelApi {
                   }
                 }
               } catch (e) {
-                
+                if (kDebugMode) debugPrint('hostel_api.dart: error: $e');
               }
               
               // Fallback to ResponseValidator
@@ -119,7 +119,7 @@ class HostelApi {
               return data;
             }
           } catch (e) {
-            
+            if (kDebugMode) debugPrint('hostel_api.dart: error: $e');
           }
         }
       }

@@ -13,6 +13,7 @@ import '../models/fee_model.dart';
 import '../widgets/translated_text.dart';
 import 'pdf_viewer_page.dart';
 import 'document_viewer_page.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class OfflinePaymentPage extends StatefulWidget {
   final Map<String, dynamic> fee;
@@ -692,7 +693,9 @@ class _OfflinePaymentPageState extends State<OfflinePaymentPage> {
       for (final format in formats) {
         try {
           return DateFormat(format).parseStrict(trimmed);
-        } catch (_) {}
+        } catch (e) {
+          if (kDebugMode) debugPrint('offline_payment_page.dart: error: $e');
+        }
       }
     }
     return null;

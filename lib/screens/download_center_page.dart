@@ -7,6 +7,7 @@ import '../config/app_config.dart';
 import '../widgets/translated_text.dart';
 import 'pdf_viewer_page.dart';
 import 'document_viewer_page.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class DownloadCenterPage extends StatefulWidget {
   const DownloadCenterPage({super.key});
@@ -96,7 +97,7 @@ class _DownloadCenterPageState extends State<DownloadCenterPage> {
         
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('download_center_page.dart: error: $e');
     }
     // Fallback to yellow if parsing fails
     
@@ -909,7 +910,7 @@ class _DownloadCenterPageState extends State<DownloadCenterPage> {
             
           }
         } catch (e) {
-          
+          if (kDebugMode) debugPrint('download_center_page.dart: error: $e');
         }
       }
 

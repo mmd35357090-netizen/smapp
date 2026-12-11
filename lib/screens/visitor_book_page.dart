@@ -10,6 +10,7 @@ import '../providers/app_config_provider.dart';
 import 'add_visitor_page.dart';
 import '../widgets/translated_text.dart';
 import '../widgets/enterprise_ui_components.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class VisitorBookPage extends StatefulWidget {
   const VisitorBookPage({super.key});
@@ -85,20 +86,26 @@ class _VisitorBookPageState extends State<VisitorBookPage> {
       // 1. Try ISO-8601 (YYYY-MM-DD)
       try {
         date = DateTime.parse(dateStr);
-      } catch (_) {}
+      } catch (e) {
+        if (kDebugMode) debugPrint('visitor_book_page.dart: error: $e');
+      }
 
       // 2. Try MM/dd/yyyy (US)
       if (date == null) {
         try {
           date = DateFormat('MM/dd/yyyy').parse(dateStr);
-        } catch (_) {}
+        } catch (e) {
+          if (kDebugMode) debugPrint('visitor_book_page.dart: error: $e');
+        }
       }
 
       // 3. Try dd/MM/yyyy (UK/IN) - just in case
       if (date == null) {
         try {
           date = DateFormat('dd/MM/yyyy').parse(dateStr);
-        } catch (_) {}
+        } catch (e) {
+          if (kDebugMode) debugPrint('visitor_book_page.dart: error: $e');
+        }
       }
 
       // If successful, format to MM/dd/yyyy
@@ -108,7 +115,7 @@ class _VisitorBookPageState extends State<VisitorBookPage> {
         return formatted;
       }
     } catch (e) {
-      
+      if (kDebugMode) debugPrint('visitor_book_page.dart: error: $e');
     }
 
     return dateStr;

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/app_config_provider.dart';
 import '../../utils/fee_calculator.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class FeeLogic {
   static double parseDouble(dynamic value) {
@@ -159,7 +160,7 @@ class FeeLogic {
         final provider = Provider.of<AppConfigProvider>(context, listen: false);
         dateFormat = provider.dateFormat;
       } catch (e) {
-
+        if (kDebugMode) debugPrint('fee_logic.dart: error: $e');
       }
     }
     if (dateValue == null) return 'N/A';

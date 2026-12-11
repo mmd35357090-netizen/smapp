@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 class Homework {
   final String id;
   final String homeworkId;
@@ -588,7 +589,7 @@ class Homework {
         return '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}';
       }
     } catch (e) {
-      print('Error formatting date: $e');
+      if (kDebugMode) debugPrint('Error formatting date: $e');
     }
 
     return dateString; // Return original if formatting fails
@@ -619,14 +620,14 @@ class Homework {
 
           // If homework date is after submission date, use submission date as homework date
           if (homeworkDate.isAfter(submissionDate)) {
-            print(
+            if (kDebugMode) debugPrint(
               '⚠️ Homework date ($homework) is after submission date ($submission). Using submission date as homework date.',
             );
             return submission;
           }
         }
       } catch (e) {
-        print('Error validating date order: $e');
+        if (kDebugMode) debugPrint('Error validating date order: $e');
       }
     }
 
@@ -660,14 +661,14 @@ class Homework {
             final correctedSubmissionDate = homeworkDate.add(
               const Duration(days: 7),
             );
-            print(
+            if (kDebugMode) debugPrint(
               '⚠️ Homework date ($homework) is after submission date ($submission). Setting submission date to 7 days after homework date.',
             );
             return '${correctedSubmissionDate.day.toString().padLeft(2, '0')}/${correctedSubmissionDate.month.toString().padLeft(2, '0')}/${correctedSubmissionDate.year}';
           }
         }
       } catch (e) {
-        print('Error validating date order: $e');
+        if (kDebugMode) debugPrint('Error validating date order: $e');
       }
     }
 

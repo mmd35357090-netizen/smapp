@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import '../services/api/pending_tasks_api.dart';
 import '../services/auth_service.dart';
 import '../widgets/translated_text.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 class PendingTasksPage extends StatefulWidget {
   const PendingTasksPage({super.key});
@@ -258,6 +259,7 @@ class _PendingTasksPageState extends State<PendingTasksPage> {
           formattedDate = '${dateParts[2]}-${dateParts[1]}-${dateParts[0]}';
         }
       } catch (e) {
+        if (kDebugMode) debugPrint('pending_tasks_page.dart: error: $e');
       }
 
       // Get proper IDs - Prioritize UserID to sync with Dashboard
@@ -315,7 +317,9 @@ class _PendingTasksPageState extends State<PendingTasksPage> {
       if (!mounted) return;
       try {
          if (Navigator.canPop(context)) Navigator.pop(context);
-      } catch (_) {}
+      } catch (e) {
+        if (kDebugMode) debugPrint('pending_tasks_page.dart: error: $e');
+      }
       
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -380,7 +384,9 @@ class _PendingTasksPageState extends State<PendingTasksPage> {
        // Close dialog if still open
       try {
          if (Navigator.canPop(context)) Navigator.pop(context);
-      } catch (_) {}
+      } catch (e) {
+        if (kDebugMode) debugPrint('pending_tasks_page.dart: error: $e');
+      }
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -967,7 +973,7 @@ class _PendingTasksPageState extends State<PendingTasksPage> {
       try {
         parsedDate = DateTime.parse(dateStr);
       } catch (e) {
-        // If DateTime.parse fails, try manual parsing for common formats
+        if (kDebugMode) debugPrint('pending_tasks_page.dart: error: $e');
       }
       
       // If DateTime.parse didn't work, try manual parsing for common formats
@@ -985,7 +991,7 @@ class _PendingTasksPageState extends State<PendingTasksPage> {
                   int.parse(dateParts[2]),
                 );
               } catch (e) {
-                
+                if (kDebugMode) debugPrint('pending_tasks_page.dart: error: $e');
               }
             }
           }
@@ -1003,7 +1009,7 @@ class _PendingTasksPageState extends State<PendingTasksPage> {
                   int.parse(dateParts[0]),
                 );
               } catch (e) {
-                
+                if (kDebugMode) debugPrint('pending_tasks_page.dart: error: $e');
               }
             }
           }
@@ -1021,7 +1027,7 @@ class _PendingTasksPageState extends State<PendingTasksPage> {
                   int.parse(dateParts[0]),
                 );
               } catch (e) {
-                
+                if (kDebugMode) debugPrint('pending_tasks_page.dart: error: $e');
               }
             }
           }
@@ -1039,7 +1045,7 @@ class _PendingTasksPageState extends State<PendingTasksPage> {
                   int.parse(dateParts[2]),
                 );
               } catch (e) {
-                
+                if (kDebugMode) debugPrint('pending_tasks_page.dart: error: $e');
               }
             }
           }
@@ -1341,7 +1347,7 @@ class _PendingTasksPageState extends State<PendingTasksPage> {
       try {
         parsedDateTime = DateTime.parse(dateTimeStr);
       } catch (e) {
-        // If DateTime.parse fails, try manual parsing
+        if (kDebugMode) debugPrint('pending_tasks_page.dart: error: $e');
       }
       
       if (parsedDateTime != null) {
